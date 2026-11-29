@@ -4,22 +4,17 @@ import styled from "styled-components";
 
 import { useAppDispatch } from "@app/hooks";
 import { login } from "@features/auth";
-import { Input, Button, Card } from "@shared/ui";
+import { Input, Button, Card, AuraBackground } from "@shared/ui";
 
 // @spec auth-001
+// @spec auth-003
 
-const AuthContainer = styled.div`
+/** Раскладка формы поверх атмосферного фона «Emerald Lens» (auth-003). */
+const AuthContainer = styled(AuraBackground)`
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
   padding: ${({ theme }) => theme.spacing(2)};
-  background-color: ${({ theme }) => theme.colors.background.default};
-  background-image: radial-gradient(
-    ${({ theme }) => theme.colors.border.main} 1.5px,
-    transparent 1px
-  );
-  background-size: 20px 20px;
 `;
 
 const AuthCard = styled(Card)`

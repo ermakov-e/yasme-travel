@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useRef, useState } from "react";
 import styled from "styled-components";
 import { Alert, IconButton, Skeleton } from "@mui/material";
 import {
@@ -7,18 +7,23 @@ import {
 } from "@mui/icons-material";
 
 import { AddIconButton } from "@shared/ui/AddIconButton";
-import { SkeletonImage } from "@shared/ui/SkeletonImage";
 import { glassSurface } from "@shared/ui/glass";
 
-import type { Photo } from "../types";
-import { formatPhotoDate } from "../lib/formatPhotoDate";
-import { PHOTO_DATE_ATTRIBUTE, useTopVisibleDate } from "../lib/useTopVisibleDate";
+import type { PhotoDateLabel, PhotoGridItem, PhotoSection } from "../types";
+import { formatPhotoDate, formatPhotoMonth } from "../lib/formatPhotoDate";
 import { useIsStuck } from "../lib/useIsStuck";
+
+import { VirtualPhotoGrid } from "./VirtualPhotoGrid";
 
 // @spec photos-002
 // @spec platform-006
+// @spec photos-003
 
-const LOADING_SKELETONS = 9;
+/** Пока грузится сводка — статичная сетка скелетонов на первый экран. */
+const LOADING_SKELETONS = 12;
+
+const formatLabel = (label: PhotoDateLabel) =>
+  !label ? "" : label.kind === "day" ? formatPhotoDate(label.iso) : formatPhotoMonth(label.month);
 
 const Section = styled.section`
   display: flex;
@@ -66,18 +71,6 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: ${({ theme }) => theme.spacing(0.25)};
-`;
-
-const Cell = styled.div`
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background-color: ${({ theme }) => theme.colors.grey[100]};
-`;
-
-const Image = styled(SkeletonImage)`
-  width: 100%;
-  height: 100%;
 `;
 
 const DateSkeleton = styled(Skeleton)`
@@ -137,9 +130,15 @@ const AddSlot = styled.div<{ $visible: boolean }>`
 `;
 
 export interface PhotoGalleryProps {
-  readonly photos: Photo[];
-  /** Сколько файлов сейчас загружается — столько скелетонов в начале сетки. */
-  readonly pendingCount?: number;
+  /** Всего ячеек (загружаемые + фото). Сетка спрашивает ячейку по индексу. */
+  readonly count: number;
+  readonly getItem: (index: number) => PhotoGridItem;
+  /** Дата для хедера по индексу верхней видимой ячейки. */
+  readonly dateAt?: (index: number) => PhotoDateLabel;
+  /** Начала месяцев — для быстрой прокрутки. */
+  readonly sections?: PhotoSection[];
+  /** Видимый диапазон ячеек [start, end) — чтобы лента грузила нужные страницы. */
+  readonly onRangeChange?: (start: number, end: number) => void;
   readonly isLoading?: boolean;
   readonly title?: string;
   readonly onAdd?: () => void;
@@ -153,9 +152,14 @@ export interface PhotoGalleryProps {
   readonly onNoticeClose?: () => void;
 }
 
+const NO_SECTIONS: PhotoSection[] = [];
+
 export const PhotoGallery = ({
-  photos,
-  pendingCount = 0,
+  count,
+  getItem,
+  dateAt,
+  sections = NO_SECTIONS,
+  onRangeChange,
   isLoading = false,
   title = "Галерея",
   onAdd,
@@ -165,24 +169,14 @@ export const PhotoGallery = ({
   onNoticeClose,
 }: PhotoGalleryProps) => {
   const headerRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const isStuck = useIsStuck(sentinelRef, showAddOnlyWhenStuck);
   const isAddVisible = !showAddOnlyWhenStuck || isStuck;
 
-  const sorted = useMemo(
-    () =>
-      [...photos].sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      ),
-    [photos],
-  );
-
-  const topDate = useTopVisibleDate(gridRef, headerRef, sorted);
-  const dateIso = topDate ?? sorted[0]?.createdAt;
-
-  const skeletons = isLoading ? LOADING_SKELETONS : pendingCount;
-  const isEmpty = !isLoading && sorted.length === 0 && pendingCount === 0;
+  // Индекс верхней видимой ячейки сообщает сетка; дату даёт лента.
+  const [topIndex, setTopIndex] = useState(0);
+  const dateLabel = !isLoading && count > 0 ? formatLabel(dateAt?.(Math.min(topIndex, count - 1)) ?? null) : "";
+  const isEmpty = !isLoading && count === 0;
 
   return (
     <Section aria-label={title}>
@@ -199,7 +193,7 @@ export const PhotoGallery = ({
             {isLoading ? (
               <DateSkeleton variant="text" aria-hidden />
             ) : (
-              dateIso ? formatPhotoDate(dateIso) : ""
+              dateLabel
             )}
           </DateText>
         </Titles>
@@ -221,18 +215,21 @@ export const PhotoGallery = ({
           <EmptyIcon />
           Пока нет фотографий
         </Empty>
-      ) : (
-        <Grid ref={gridRef}>
-          {Array.from({ length: skeletons }, (_, i) => (
-            <CellSkeleton key={`skeleton-${i}`} variant="rectangular" animation="wave" />
+      ) : isLoading ? (
+        <Grid aria-busy>
+          {Array.from({ length: LOADING_SKELETONS }, (_, i) => (
+            <CellSkeleton key={i} variant="rectangular" animation="wave" />
           ))}
-          {!isLoading &&
-            sorted.map((photo) => (
-              <Cell key={photo.id} {...{ [PHOTO_DATE_ATTRIBUTE]: photo.createdAt }}>
-                <Image src={photo.url} />
-              </Cell>
-            ))}
         </Grid>
+      ) : (
+        <VirtualPhotoGrid
+          count={count}
+          getItem={getItem}
+          sections={sections}
+          onRangeChange={onRangeChange}
+          onTopIndexChange={setTopIndex}
+          headerRef={headerRef}
+        />
       )}
     </Section>
   );

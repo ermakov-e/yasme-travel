@@ -86,7 +86,7 @@
 
 ### [photos-002 — Альбомы и галерея](../specs/photos/002-albums-gallery.md)
 
-> Заменяет: `photos-001`. Дополняется: `platform-006`, `platform-007`.
+> Заменяет: `photos-001`. Дополняется: `photos-003`, `platform-006`, `platform-007`.
 
 #### Галерея (`PhotoGallery`)
 
@@ -228,7 +228,7 @@
 
 ### [platform-007 — Скелетоны загрузки](../specs/platform/007-skeletons.md)
 
-> Дополняет: `groups-001`, `groups-003`, `photos-002`, `platform-002`.
+> Дополняет: `groups-001`, `groups-003`, `photos-002`, `platform-002`. Дополняется: `photos-003`.
 
 #### Картинки и аватары
 
@@ -284,5 +284,6 @@
 
 ## В работе
 
-_Нет._
+- [auth-003 — Фон экрана входа «Emerald Lens»](../specs/auth/003-aura-background.md) — согласована
+- [photos-003 — Галерея на тысячи фото](../specs/photos/003-gallery-scale.md) — согласована
 

@@ -4,15 +4,13 @@ import { Button } from "@mui/material";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { useGetAlbumQuery } from "@features/albums";
-import { useGetAlbumPhotosQuery, useUploadPhotos } from "@features/photos";
-import { PhotoGallery, type Photo } from "@entities";
+import { usePhotoFeed, useUploadPhotos } from "@features/photos";
+import { PhotoGallery } from "@entities";
 import { useFilePicker } from "@shared/hooks";
 import { Error } from "@shared/ui";
 
 // @spec photos-002
 // @spec platform-007
-
-const NO_PHOTOS: Photo[] = [];
 
 const Page = styled.div`
   display: flex;
@@ -31,15 +29,11 @@ export const AlbumPage = () => {
   const { data: album, isLoading, error, refetch } = useGetAlbumQuery(albumId, {
     skip: !albumId,
   });
-  const { data: photos = NO_PHOTOS, isLoading: isPhotosLoading } = useGetAlbumPhotosQuery(
-    albumId,
-    { skip: !album },
-  );
-
   const { upload, pendingCount, error: uploadError, resetError } = useUploadPhotos({
     groupId: id,
     albumId: album ? album.id : null,
   });
+  const feed = usePhotoFeed(album ? { kind: "album", id: album.id } : null, pendingCount);
   const picker = useFilePicker({ accept: "image/*", multiple: true, onSelect: upload });
 
   const goBack = useCallback(() => navigate(`/groups/${id}`), [navigate, id]);
@@ -48,7 +42,7 @@ export const AlbumPage = () => {
     // Сразу галерея-скелетон с «Назад», без спиннера
     return (
       <Page aria-busy>
-        <PhotoGallery photos={NO_PHOTOS} isLoading onBack={goBack} />
+        <PhotoGallery {...feed} isLoading onBack={goBack} />
       </Page>
     );
   }
@@ -74,9 +68,7 @@ export const AlbumPage = () => {
     <Page>
       {picker.input}
       <PhotoGallery
-        photos={photos}
-        isLoading={isPhotosLoading}
-        pendingCount={pendingCount}
+        {...feed}
         onBack={goBack}
         onAdd={picker.open}
         notice={uploadError}

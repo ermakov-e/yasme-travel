@@ -1,7 +1,10 @@
 import { http, HttpResponse, delay } from 'msw';
 
+import { countPhotos } from './photoStore';
+
 // @spec photos-002
-// Локальные типы мока повторяют контракт `Album` / `Photo` из entities
+// @spec photos-003
+// Локальные типы мока повторяют контракт `Album` из entities
 // структурно, без импорта вверх по слоям (см. architecture-check).
 
 type MockAlbumRecord = {
@@ -13,17 +16,9 @@ type MockAlbumRecord = {
   createdAt: string;
 };
 
-type MockPhotoRecord = {
-  id: string;
-  groupId: string;
-  albumId: string;
-  url: string;
-  createdAt: string;
-};
-
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
-const picsum = (seed: string) => `https://picsum.photos/seed/${seed}/600/600`;
+const picsum = (seed: string) => `https://picsum.photos/seed/${seed}/400/400.webp`;
 
 const daysAgo = (days: number, hours = 0) =>
   new Date(Date.now() - (days * 24 + hours) * 60 * 60 * 1000).toISOString();
@@ -55,33 +50,20 @@ const mockAlbums: MockAlbumRecord[] = [
   },
 ];
 
-const seedPhotos = (albumId: string, groupId: string, count: number, startDay: number) =>
-  Array.from({ length: count }, (_, i): MockPhotoRecord => ({
-    id: `${albumId}-p${i}`,
-    groupId,
-    albumId,
-    url: picsum(`${albumId}-${i}`),
-    createdAt: daysAgo(startDay - Math.floor(i / 4), i * 2),
-  }));
-
-const mockPhotos: MockPhotoRecord[] = [
-  ...seedPhotos('a1', '1', 14, 12),
-  ...seedPhotos('a2', '1', 10, 5),
-  ...seedPhotos('a3', '2', 7, 30),
-];
-
 const byNewest = <T extends { createdAt: string }>(a: T, b: T) =>
   new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
 
 const withCount = (album: MockAlbumRecord) => ({
   ...album,
-  photosCount: mockPhotos.filter((p) => p.albumId === album.id).length,
+  photosCount: countPhotos((p) => p.albumId === album.id),
 });
+
+export const findAlbum = (albumId: string) => mockAlbums.find((a) => a.id === albumId);
 
 /** Счётчики для карточек и страницы истории. */
 export const getGroupStats = (groupId: string) => ({
   albumsCount: mockAlbums.filter((a) => a.groupId === groupId).length,
-  photosCount: mockPhotos.filter((p) => p.groupId === groupId).length,
+  photosCount: countPhotos((p) => p.groupId === groupId),
 });
 
 export const albumsHandlers = [
@@ -125,39 +107,4 @@ export const albumsHandlers = [
     return HttpResponse.json(withCount(album));
   }),
 
-  http.get(`${BASE_URL}/groups/:id/photos`, async ({ params }) => {
-    await delay(500);
-    return HttpResponse.json(mockPhotos.filter((p) => p.groupId === params.id).sort(byNewest));
-  }),
-
-  http.get(`${BASE_URL}/albums/:albumId/photos`, async ({ params }) => {
-    await delay(400);
-    return HttpResponse.json(
-      mockPhotos.filter((p) => p.albumId === params.albumId).sort(byNewest),
-    );
-  }),
-
-  http.post(`${BASE_URL}/albums/:albumId/photos`, async ({ params, request }) => {
-    await delay(1000 + Math.round(Math.random() * 1000));
-    const album = mockAlbums.find((a) => a.id === params.albumId);
-    if (!album) {
-      return HttpResponse.json({ message: 'Альбом не найден' }, { status: 404 });
-    }
-
-    const form = await request.formData();
-    const file = form.get('file');
-    if (!(file instanceof File) || !file.type.startsWith('image/')) {
-      return HttpResponse.json({ message: 'Нужен файл изображения' }, { status: 400 });
-    }
-
-    const photo: MockPhotoRecord = {
-      id: `p${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      groupId: album.groupId,
-      albumId: album.id,
-      url: URL.createObjectURL(file),
-      createdAt: new Date().toISOString(),
-    };
-    mockPhotos.push(photo);
-    return HttpResponse.json(photo, { status: 201 });
-  }),
 ];

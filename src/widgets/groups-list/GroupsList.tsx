@@ -13,6 +13,7 @@ interface GroupsListProps {
   readonly groups: Group[];
   readonly onGroupClick?: (groupId: string) => void;
   readonly onCreate?: () => void;
+  readonly onGroupIntent?: (groupId: string) => void;
   readonly isLoading?: boolean;
 }
 
@@ -67,7 +68,13 @@ const CreateIcon = styled.span`
   box-shadow: ${({ theme }) => theme.shadows.button};
 `;
 
-export const GroupsList = ({ groups, onGroupClick, onCreate, isLoading = false }: GroupsListProps) => {
+export const GroupsList = ({
+  groups,
+  onGroupClick,
+  onCreate,
+  onGroupIntent,
+  isLoading = false,
+}: GroupsListProps) => {
   return (
     <Grid>
       {onCreate && (
@@ -85,6 +92,7 @@ export const GroupsList = ({ groups, onGroupClick, onCreate, isLoading = false }
               key={group.id}
               group={group}
               onClick={onGroupClick}
+              onIntent={onGroupIntent}
             />
           ))}
     </Grid>

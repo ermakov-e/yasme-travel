@@ -1,5 +1,5 @@
 import { PhotoGallery } from "@entities";
-import { useGetAlbumPhotosQuery, useUploadPhotos } from "@features/photos";
+import { usePhotoFeed, useUploadPhotos } from "@features/photos";
 import { useFilePicker } from "@shared/hooks";
 
 interface StepAlbumPhotosProps {
@@ -8,17 +8,15 @@ interface StepAlbumPhotosProps {
 }
 
 export const StepAlbumPhotos = ({ groupId, albumId }: StepAlbumPhotosProps) => {
-  const { data: photos = [], isLoading } = useGetAlbumPhotosQuery(albumId);
   const { upload, pendingCount, error, resetError } = useUploadPhotos({ groupId, albumId });
+  const feed = usePhotoFeed({ kind: "album", id: albumId }, pendingCount);
   const picker = useFilePicker({ accept: "image/*", multiple: true, onSelect: upload });
 
   return (
     <>
       {picker.input}
       <PhotoGallery
-        photos={photos}
-        isLoading={isLoading}
-        pendingCount={pendingCount}
+        {...feed}
         onAdd={picker.open}
         notice={error}
         onNoticeClose={resetError}

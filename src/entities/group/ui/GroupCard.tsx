@@ -25,6 +25,8 @@ const formatStats = ({ photosCount, albumsCount }: Group) =>
 interface GroupCardProps {
   readonly group: Group;
   readonly onClick?: (groupId: string) => void;
+  /** Намерение открыть (наведение, нажатие, фокус) — для предзагрузки. */
+  readonly onIntent?: (groupId: string) => void;
 }
 
 const Card = styled.div`
@@ -126,7 +128,7 @@ const MoreMembers = styled.span`
   line-height: 1;
 `;
 
-export const GroupCard = ({ group, onClick }: GroupCardProps) => {
+export const GroupCard = ({ group, onClick, onIntent }: GroupCardProps) => {
   const stats = formatStats(group);
   const visibleMembers = group.members.slice(0, MAX_AVATARS);
   const hiddenCount = group.members.length - visibleMembers.length;
@@ -146,6 +148,9 @@ export const GroupCard = ({ group, onClick }: GroupCardProps) => {
     <Card
       onClick={handleClick}
       onKeyDown={handleKeyDown}
+      onPointerEnter={() => onIntent?.(group.id)}
+      onPointerDown={() => onIntent?.(group.id)}
+      onFocus={() => onIntent?.(group.id)}
       tabIndex={0}
       role="button"
       aria-label={`Открыть историю ${group.name}`}

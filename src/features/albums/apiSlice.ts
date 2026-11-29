@@ -41,4 +41,9 @@ export const albumsApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetAlbumsQuery, useGetAlbumQuery, useCreateAlbumMutation } = albumsApi;
+export const {
+  useGetAlbumsQuery,
+  useGetAlbumQuery,
+  useCreateAlbumMutation,
+  usePrefetch: useAlbumsPrefetch,
+} = albumsApi;

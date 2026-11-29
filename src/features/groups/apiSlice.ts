@@ -40,4 +40,5 @@ export const {
   useGetGroupQuery,
   useGetFriendsQuery,
   useCreateGroupMutation,
+  usePrefetch: useGroupsPrefetch,
 } = groupsApi;

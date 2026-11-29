@@ -26,3 +26,5 @@ export { SkeletonImage } from "./SkeletonImage";
 export type { SkeletonImageProps } from "./SkeletonImage";
 export { SkeletonAvatar } from "./SkeletonAvatar";
 export type { SkeletonAvatarProps } from "./SkeletonAvatar";
+export { AuraBackground } from "./AuraBackground";
+export type { AuraBackgroundProps, AuraVariant } from "./AuraBackground";

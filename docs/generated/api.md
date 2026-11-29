@@ -27,8 +27,9 @@
 | `injected` | `getGroup` | query | GET | `—` | — |
 | `injected` | `getFriends` | query | GET | `/friends` | providesTags: User |
 | `injected` | `createGroup` | mutation | POST | `/groups` | invalidatesTags: Group |
-| `injected` | `getGroupPhotos` | query | GET | `—` | — |
-| `injected` | `getAlbumPhotos` | query | GET | `—` | — |
+| `injected` | `getPhotoSummary` | query | GET | `—` | — |
+| `injected` | `getPhotoPage` | query | GET | `—` | — |
+| `injected` | `getRecentPhotos` | query | GET | `—` | — |
 | `injected` | `uploadPhoto` | mutation | POST | `—` | — |
 
 ## MSW-обработчики
@@ -38,20 +39,22 @@
 | GET | `${BASE_URL}/groups/:id/albums` | 500 | 200 | `src/shared/mocks/handlers/albums.ts` |
 | POST | `${BASE_URL}/groups/:id/albums` | 800 | 400 | `src/shared/mocks/handlers/albums.ts` |
 | GET | `${BASE_URL}/albums/:albumId` | 300 | 404 | `src/shared/mocks/handlers/albums.ts` |
-| GET | `${BASE_URL}/groups/:id/photos` | 500 | 200 | `src/shared/mocks/handlers/albums.ts` |
-| GET | `${BASE_URL}/albums/:albumId/photos` | 400 | 200 | `src/shared/mocks/handlers/albums.ts` |
-| POST | `${BASE_URL}/albums/:albumId/photos` | — | 404 | `src/shared/mocks/handlers/albums.ts` |
 | GET | `${BASE_URL}/groups` | 500 | 200 | `src/shared/mocks/handlers/groups.ts` |
 | GET | `${BASE_URL}/groups/:id` | 400 | 404 | `src/shared/mocks/handlers/groups.ts` |
 | GET | `${BASE_URL}/friends` | 300 | 200 | `src/shared/mocks/handlers/groups.ts` |
 | POST | `${BASE_URL}/groups` | 800 | 201 | `src/shared/mocks/handlers/groups.ts` |
+| GET | `${BASE_URL}/groups/:id/photos/summary` | 250 | 200 | `src/shared/mocks/handlers/photos.ts` |
+| GET | `${BASE_URL}/albums/:albumId/photos/summary` | 250 | 200 | `src/shared/mocks/handlers/photos.ts` |
+| GET | `${BASE_URL}/groups/:id/photos` | 350 | 200 | `src/shared/mocks/handlers/photos.ts` |
+| GET | `${BASE_URL}/albums/:albumId/photos` | 350 | 200 | `src/shared/mocks/handlers/photos.ts` |
+| POST | `${BASE_URL}/albums/:albumId/photos` | — | 404 | `src/shared/mocks/handlers/photos.ts` |
 
 ## Переменные окружения
 
 | Переменная | Где используется |
 | --- | --- |
 | `DEV` | `src/main.tsx` |
-| `VITE_API_BASE_URL` | `src/shared/api/apiSlice.ts`<br>`src/shared/mocks/handlers/albums.ts`<br>`src/shared/mocks/handlers/groups.ts` |
+| `VITE_API_BASE_URL` | `src/shared/api/apiSlice.ts`<br>`src/shared/mocks/handlers/albums.ts`<br>`src/shared/mocks/handlers/groups.ts`<br>`src/shared/mocks/handlers/photos.ts` |
 | `VITE_YANDEX_MAPS_API_KEY` | `src/features/autocomplete-address/apiSlice.ts` |
 
 > `.env` не хранится в репозитории. Для локального запуска создайте файл по образцу `.env.example` (если он появится) и не коммитьте секреты.

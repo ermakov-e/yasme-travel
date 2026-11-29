@@ -43,7 +43,7 @@ Store и правила работы с ним. Фактическая стру�
 - `baseUrl`: `VITE_API_BASE_URL` или `/api`.
 - Заголовок `Authorization: Bearer <token>`, если в `localStorage` есть `token` (сейчас токен никто не записывает).
 - Теги: `Auth`, `User`, `Group`, `Location`, `Photo`.
-- `refetchOnFocus` / `refetchOnReconnect` объявлены, но **не работают**, пока не вызван `setupListeners` в store.
+- `refetchOnFocus` / `refetchOnReconnect` работают: в `store.ts` вызван `setupListeners`. Сводка и страницы снимка галереи подписываются с отключёнными refetch-опциями ([photos-003](specs/photos/003-gallery-scale.md)).
 
 ### Эндпоинты фич
 
@@ -94,5 +94,4 @@ dispatch(closeModal()) — состояние сбрасывается
 | Пробел | Где зафиксировано |
 |---|---|
 | Сессия не сохраняется в `localStorage` | [auth-002](specs/auth/002-session-persistence.md) |
-| `setupListeners` не вызван, refetch-опции неактивны | [platform/003](specs/platform/003-fsd-cleanup.md) |
 | `ModalProvider` зависит от widget напрямую | [platform/003](specs/platform/003-fsd-cleanup.md) |
