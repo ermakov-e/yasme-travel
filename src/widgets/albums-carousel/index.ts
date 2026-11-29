@@ -1,0 +1,1 @@
+export { AlbumsCarousel } from "./AlbumsCarousel";

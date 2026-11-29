@@ -22,7 +22,7 @@ const LayoutContainer = styled.div<{ $hasBottomNav: boolean }>`
 
 const MainContent = styled.main`
   flex: 1;
-  overflow-y: auto;
+  /* Без overflow: иначе main становится контейнером прокрутки и ломает position: sticky на страницах. */
 `;
 
 export const Layout = ({ children }: LayoutProps) => {

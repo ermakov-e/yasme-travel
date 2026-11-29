@@ -4,6 +4,21 @@
 
 > Сгенерировано из `src/entities/**/types.ts` и `src/entities/**/ui`.
 
+### Album
+
+Файл: `src/entities/album/types.ts`
+
+| Поле | Тип | Обязательное |
+| --- | --- | --- |
+| `id` | `string` | да |
+| `groupId` | `string` | да |
+| `name` | `string` | да |
+| `coverImage` | `string` | да |
+| `location` | `GroupLocation` | да |
+| `photosCount` | `number` | да |
+| `createdAt` | `string` | да |
+
+
 ### GroupLocation
 
 Файл: `src/entities/group/types.ts`
@@ -46,6 +61,7 @@
 | --- | --- | --- |
 | `id` | `string` | да |
 | `groupId` | `string` | да |
+| `albumId` | `string` | да |
 | `url` | `string` | да |
 | `createdAt` | `string` | да |
 
@@ -65,5 +81,8 @@
 
 | Компонент | Файл |
 | --- | --- |
+| `AlbumCard` | `src/entities/album/ui/AlbumCard.tsx` |
+| `AlbumCardSkeleton` | `src/entities/album/ui/AlbumCard.tsx` |
 | `GroupCard` | `src/entities/group/ui/GroupCard.tsx` |
+| `PhotoGallery` | `src/entities/photo/ui/PhotoGallery.tsx` |
 

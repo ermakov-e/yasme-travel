@@ -86,7 +86,7 @@ export const GroupsPage = () => {
   return (
     <PageContainer>
       <Header>
-        <PageTitle>My Groups</PageTitle>
+        <PageTitle>Мои группы</PageTitle>
       </Header>
       {isLoading && <Loading message="Загрузка групп..." />}
       {isError && (
@@ -96,7 +96,7 @@ export const GroupsPage = () => {
         <GroupsList groups={groups} onGroupClick={handleGroupClick} />
       )}
       <FabContainer $isMobile={isMobile}>
-        <StyledFab aria-label="create group" onClick={handleCreateGroup}>
+        <StyledFab aria-label="Создать группу" onClick={handleCreateGroup}>
           <AddIcon />
         </StyledFab>
       </FabContainer>

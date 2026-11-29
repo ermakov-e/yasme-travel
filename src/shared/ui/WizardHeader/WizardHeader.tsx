@@ -50,14 +50,14 @@ const StepDot = styled.div<{ $active: boolean; $done: boolean }>`
   transition: all ${({ theme }) => theme.transitions.normal};
 `;
 
-interface ModalHeaderProps {
+export interface WizardHeaderProps {
   title: string;
   step: number;
   totalSteps: number;
   onBack?: () => void;
 }
 
-export const ModalHeader = ({ title, step, totalSteps, onBack }: ModalHeaderProps) => (
+export const WizardHeader = ({ title, step, totalSteps, onBack }: WizardHeaderProps) => (
   <TitleRow>
     {step > 1 && onBack && (
       <BackButton type="button" onClick={onBack} aria-label="Назад">

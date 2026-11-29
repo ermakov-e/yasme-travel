@@ -2,7 +2,8 @@ import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 
 import { AuthPage } from "@pages/AuthPage";
 import { GroupsPage } from "@pages/GroupsPage";
-import { MapPage } from "@pages/MapPage";
+import { GroupPage } from "@pages/GroupPage";
+import { AlbumPage } from "@pages/AlbumPage";
 import { Layout } from "@app/layouts/Layout";
 import { AuthGuard, GuestGuard } from "@app/providers";
 
@@ -35,7 +36,11 @@ export const router = createBrowserRouter([
           },
           {
             path: "/groups/:id",
-            element: <MapPage />,
+            element: <GroupPage />,
+          },
+          {
+            path: "/groups/:id/albums/:albumId",
+            element: <AlbumPage />,
           },
         ],
       },

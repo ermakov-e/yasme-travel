@@ -6,12 +6,17 @@ interface ErrorProps {
   readonly message?: string;
   readonly onRetry?: () => void;
   readonly fullHeight?: boolean;
+  readonly retryLabel?: string;
+  /** Дополнительное действие, например ссылка назад. */
+  readonly action?: React.ReactNode;
 }
 
 export const Error = ({
-  message = "Something went wrong",
+  message = "Что-то пошло не так",
   onRetry,
   fullHeight = false,
+  retryLabel = "Повторить",
+  action,
 }: ErrorProps) => {
   return (
     <ErrorContainer $fullHeight={fullHeight}>
@@ -21,9 +26,10 @@ export const Error = ({
       </Typography>
       {onRetry && (
         <Button variant="outlined" onClick={onRetry}>
-          Try Again
+          {retryLabel}
         </Button>
       )}
+      {action}
     </ErrorContainer>
   );
 };

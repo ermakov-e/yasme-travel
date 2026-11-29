@@ -1,12 +1,11 @@
 ---
 id: photos-001
 title: Фотографии группы
-status: draft
+status: deprecated
 layer: features
 areas: [photos]
 files:
   - src/entities/photo/types.ts
-  - src/widgets/LocationModal/
   - src/features/photos/index.ts
 planned:
   - src/features/photos/apiSlice.ts
@@ -14,10 +13,12 @@ planned:
   - src/shared/mocks/handlers/photos.ts
 tests: []
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 # photos-001 — Фотографии группы
+
+> **Устарела.** Заменена спекой [photos-002 — Альбомы и галерея](002-albums-gallery.md).
 
 ## Контекст
 

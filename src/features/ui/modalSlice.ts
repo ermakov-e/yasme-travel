@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-export type ModalName = 'create-group';
+export type ModalName = 'create-group' | 'add-album';
 
 export interface ModalState {
   activeModal: ModalName | null;

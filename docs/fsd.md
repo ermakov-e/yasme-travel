@@ -32,7 +32,7 @@ app/layouts/
 - Формируют композицию фич
 - Примеры:
   pages/AuthPage/AuthPage.tsx
-  pages/MapPage/MapPage.tsx
+  pages/GroupPage/GroupPage.tsx
 
 ### 3. widgets
 
