@@ -1,13 +1,17 @@
 import { useMemo } from "react";
 import styled from "styled-components";
-import { Avatar } from "@mui/material";
+import { Skeleton } from "@mui/material";
 
 import { useGetFriendsQuery, useGetGroupsQuery } from "@features/groups";
 import { countSharedGroups } from "@entities";
 import { pluralize } from "@shared/lib";
-import { Error, Loading, PageTitle } from "@shared/ui";
+import { Error, PageTitle } from "@shared/ui";
+import { SkeletonAvatar } from "@shared/ui/SkeletonAvatar";
 
 // @spec platform-002
+// @spec platform-007
+
+const SKELETON_ROWS = 6;
 
 const PageContainer = styled.div`
   display: flex;
@@ -38,7 +42,7 @@ const Row = styled.li`
   }
 `;
 
-const FriendAvatar = styled(Avatar)`
+const FriendAvatar = styled(SkeletonAvatar)`
   && {
     width: ${({ theme }) => theme.spacing(6)};
     height: ${({ theme }) => theme.spacing(6)};
@@ -60,6 +64,28 @@ const Name = styled.span`
 const Caption = styled.span<{ $muted: boolean }>`
   font-size: 0.8125rem;
   color: ${({ theme, $muted }) => ($muted ? theme.colors.grey[500] : theme.colors.text.secondary)};
+`;
+
+const AvatarSkeleton = styled(Skeleton)`
+  && {
+    width: ${({ theme }) => theme.spacing(6)};
+    height: ${({ theme }) => theme.spacing(6)};
+    flex-shrink: 0;
+  }
+`;
+
+const NameSkeleton = styled(Skeleton)`
+  && {
+    width: 8rem;
+    font-size: 1rem;
+  }
+`;
+
+const CaptionSkeleton = styled(Skeleton)`
+  && {
+    width: 6rem;
+    font-size: 0.8125rem;
+  }
 `;
 
 const formatShared = (count: number) =>
@@ -88,7 +114,19 @@ export const FriendsPage = () => {
   return (
     <PageContainer>
       <PageTitle lead="Те, с кем вы" title="делите истории" />
-      {isLoading && <Loading message="Загружаем друзей..." />}
+      {isLoading && (
+        <List aria-busy aria-label="Друзья загружаются">
+          {Array.from({ length: SKELETON_ROWS }, (_, i) => (
+            <Row key={i} aria-hidden>
+              <AvatarSkeleton variant="circular" animation="wave" />
+              <Info>
+                <NameSkeleton variant="text" />
+                <CaptionSkeleton variant="text" />
+              </Info>
+            </Row>
+          ))}
+        </List>
+      )}
       {!isLoading && isError && (
         <Error message="Не удалось загрузить друзей" onRetry={retry} />
       )}
@@ -98,7 +136,7 @@ export const FriendsPage = () => {
             const shared = sharedCounts.get(friend.id) ?? 0;
             return (
               <Row key={friend.id}>
-                <FriendAvatar src={friend.avatar} alt="" />
+                <FriendAvatar src={friend.avatar} />
                 <Info>
                   <Name>{friend.name}</Name>
                   <Caption $muted={shared === 0}>{formatShared(shared)}</Caption>

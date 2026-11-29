@@ -7,6 +7,7 @@ import {
 } from "@mui/icons-material";
 
 import { AddIconButton } from "@shared/ui/AddIconButton";
+import { SkeletonImage } from "@shared/ui/SkeletonImage";
 import { glassSurface } from "@shared/ui/glass";
 
 import type { Photo } from "../types";
@@ -74,11 +75,16 @@ const Cell = styled.div`
   background-color: ${({ theme }) => theme.colors.grey[100]};
 `;
 
-const Image = styled.img`
+const Image = styled(SkeletonImage)`
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+`;
+
+const DateSkeleton = styled(Skeleton)`
+  && {
+    width: 6.5rem;
+    font-size: 0.75rem;
+  }
 `;
 
 const CellSkeleton = styled(Skeleton)`
@@ -189,7 +195,13 @@ export const PhotoGallery = ({
         )}
         <Titles>
           <Title>{title}</Title>
-          <DateText>{dateIso ? formatPhotoDate(dateIso) : ""}</DateText>
+          <DateText>
+            {isLoading ? (
+              <DateSkeleton variant="text" aria-hidden />
+            ) : (
+              dateIso ? formatPhotoDate(dateIso) : ""
+            )}
+          </DateText>
         </Titles>
         {onAdd && (
           <AddSlot $visible={isAddVisible}>
@@ -217,7 +229,7 @@ export const PhotoGallery = ({
           {!isLoading &&
             sorted.map((photo) => (
               <Cell key={photo.id} {...{ [PHOTO_DATE_ATTRIBUTE]: photo.createdAt }}>
-                <Image src={photo.url} alt="" loading="lazy" />
+                <Image src={photo.url} />
               </Cell>
             ))}
         </Grid>

@@ -87,5 +87,6 @@
 | `AlbumCard` | `src/entities/album/ui/AlbumCard.tsx` |
 | `AlbumCardSkeleton` | `src/entities/album/ui/AlbumCard.tsx` |
 | `GroupCard` | `src/entities/group/ui/GroupCard.tsx` |
+| `GroupCardSkeleton` | `src/entities/group/ui/GroupCard.tsx` |
 | `PhotoGallery` | `src/entities/photo/ui/PhotoGallery.tsx` |
 

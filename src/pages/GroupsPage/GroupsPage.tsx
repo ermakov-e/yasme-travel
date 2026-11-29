@@ -6,10 +6,11 @@ import { GroupsList } from "@widgets/groups-list";
 import { useAppDispatch } from "@app/hooks";
 import { openModal } from "@features/ui/modalSlice";
 import { useGetGroupsQuery } from "@features/groups";
-import { Loading, PageTitle } from "@shared/ui";
+import { PageTitle } from "@shared/ui";
 
 // @spec groups-001
 // @spec groups-004
+// @spec platform-007
 
 const PageContainer = styled.div`
   display: flex;
@@ -35,12 +36,12 @@ export const GroupsPage = () => {
   return (
     <PageContainer>
       <PageTitle lead="Здесь живут ваши" title="общие истории" />
-      {isLoading && <Loading message="Загружаем истории..." />}
       {isError && (
         <Typography color="error">Не удалось загрузить истории</Typography>
       )}
-      {!isLoading && !isError && (
+      {!isError && (
         <GroupsList
+          isLoading={isLoading}
           groups={groups}
           onGroupClick={handleGroupClick}
           onCreate={handleCreateGroup}

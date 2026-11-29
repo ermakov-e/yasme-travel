@@ -7,9 +7,10 @@ import { useGetAlbumQuery } from "@features/albums";
 import { useGetAlbumPhotosQuery, useUploadPhotos } from "@features/photos";
 import { PhotoGallery, type Photo } from "@entities";
 import { useFilePicker } from "@shared/hooks";
-import { Error, Loading } from "@shared/ui";
+import { Error } from "@shared/ui";
 
 // @spec photos-002
+// @spec platform-007
 
 const NO_PHOTOS: Photo[] = [];
 
@@ -44,7 +45,12 @@ export const AlbumPage = () => {
   const goBack = useCallback(() => navigate(`/groups/${id}`), [navigate, id]);
 
   if (isLoading) {
-    return <Loading message="Загружаем альбом..." />;
+    // Сразу галерея-скелетон с «Назад», без спиннера
+    return (
+      <Page aria-busy>
+        <PhotoGallery photos={NO_PHOTOS} isLoading onBack={goBack} />
+      </Page>
+    );
   }
 
   const belongsToGroup = album?.groupId === id;

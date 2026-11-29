@@ -3,8 +3,8 @@ import styled from "styled-components";
 import { Button } from "@mui/material";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { GroupHeader } from "@widgets/group-header";
-import { GroupMap } from "@widgets/group-map";
+import { GroupHeader, GroupHeaderSkeleton } from "@widgets/group-header";
+import { GroupMap, GroupMapSkeleton } from "@widgets/group-map";
 import { AlbumsCarousel } from "@widgets/albums-carousel";
 import { AddAlbumModal } from "@widgets/add-album-modal";
 import { useAppDispatch } from "@app/hooks";
@@ -13,9 +13,10 @@ import { useGetGroupQuery } from "@features/groups";
 import { useGetAlbumsQuery } from "@features/albums";
 import { useGetGroupPhotosQuery } from "@features/photos";
 import { PhotoGallery, type Album, type Photo } from "@entities";
-import { Error, Loading } from "@shared/ui";
+import { Error } from "@shared/ui";
 
 // @spec groups-003
+// @spec platform-007
 
 const NO_ALBUMS: Album[] = [];
 const NO_PHOTOS: Photo[] = [];
@@ -61,7 +62,17 @@ export const GroupPage = () => {
   );
 
   if (isLoading) {
-    return <Loading message="Загружаем историю..." />;
+    // Скелетон всей страницы той же структуры, что и контент
+    return (
+      <Page aria-busy>
+        <TopSection>
+          <GroupHeaderSkeleton />
+          <GroupMapSkeleton />
+          <AlbumsCarousel albums={NO_ALBUMS} isLoading onAlbumClick={openAlbum} />
+        </TopSection>
+        <PhotoGallery photos={NO_PHOTOS} isLoading />
+      </Page>
+    );
   }
 
   if (error || !group) {

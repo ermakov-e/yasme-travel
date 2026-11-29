@@ -1,15 +1,19 @@
 import styled from 'styled-components';
 import { AddRounded as AddIcon } from '@mui/icons-material';
 
-import { GroupCard } from '@entities';
+import { GroupCard, GroupCardSkeleton } from '@entities';
 import type { Group } from '@entities';
 
 // @spec groups-004
+// @spec platform-007
+
+const SKELETON_CARDS = 3;
 
 interface GroupsListProps {
   readonly groups: Group[];
   readonly onGroupClick?: (groupId: string) => void;
   readonly onCreate?: () => void;
+  readonly isLoading?: boolean;
 }
 
 const Grid = styled.div`
@@ -63,7 +67,7 @@ const CreateIcon = styled.span`
   box-shadow: ${({ theme }) => theme.shadows.button};
 `;
 
-export const GroupsList = ({ groups, onGroupClick, onCreate }: GroupsListProps) => {
+export const GroupsList = ({ groups, onGroupClick, onCreate, isLoading = false }: GroupsListProps) => {
   return (
     <Grid>
       {onCreate && (
@@ -74,13 +78,15 @@ export const GroupsList = ({ groups, onGroupClick, onCreate }: GroupsListProps) 
           Новая история
         </CreateTile>
       )}
-      {groups.map((group) => (
-        <GroupCard
-          key={group.id}
-          group={group}
-          onClick={onGroupClick}
-        />
-      ))}
+      {isLoading
+        ? Array.from({ length: SKELETON_CARDS }, (_, i) => <GroupCardSkeleton key={i} />)
+        : groups.map((group) => (
+            <GroupCard
+              key={group.id}
+              group={group}
+              onClick={onGroupClick}
+            />
+          ))}
     </Grid>
   );
 };

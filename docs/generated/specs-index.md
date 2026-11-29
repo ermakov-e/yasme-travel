@@ -11,7 +11,7 @@
 | черновик | 3 |
 | согласована | 0 |
 | в работе | 0 |
-| готова | 11 |
+| готова | 12 |
 | устарела | 1 |
 
 ## Спеки
@@ -33,6 +33,7 @@
 | `platform-004` | Переход с pnpm на Yarn | готова | `shared` | platform, tooling | 2026-11-25 | `docs/specs/platform/004-yarn-migration.md` |
 | `platform-005` | Русификация и название приложения | готова | `app` | platform | 2026-11-29 | `docs/specs/platform/005-localization.md` |
 | `platform-006` | Стеклянные хедеры и таббар | готова | `shared` | platform, navigation | 2026-11-29 | `docs/specs/platform/006-glass-bars.md` |
+| `platform-007` | Скелетоны загрузки | готова | `shared` | platform, groups, photos | 2026-11-29 | `docs/specs/platform/007-skeletons.md` |
 
 ## Легенда
 

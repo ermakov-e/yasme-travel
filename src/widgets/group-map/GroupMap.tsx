@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import styled from "styled-components";
-import { Dialog, IconButton } from "@mui/material";
+import { Dialog, IconButton, Skeleton } from "@mui/material";
 import {
   CloseRounded as CloseIcon,
   OpenInFullRounded as ExpandIcon,
@@ -10,6 +10,7 @@ import type { Album, Group } from "@entities";
 import { MapView, type MapMarker } from "@shared/ui/MapView";
 
 // @spec groups-003
+// @spec platform-007
 
 const Block = styled.section`
   display: flex;
@@ -136,3 +137,35 @@ export const GroupMap = ({ group, albums }: GroupMapProps) => {
     </Block>
   );
 };
+
+const PreviewSkeleton = styled(Skeleton)`
+  && {
+    width: 100%;
+    height: ${({ theme }) => theme.spacing(20)};
+    transform: none;
+    border-radius: ${({ theme }) => theme.borderRadius.lg};
+  }
+
+  ${({ theme }) => theme.breakpoints.up("sm")} {
+    && {
+      height: ${({ theme }) => theme.spacing(28)};
+    }
+  }
+`;
+
+const HintSkeleton = styled(Skeleton)`
+  && {
+    align-self: center;
+    width: 8rem;
+    font-size: 0.8125rem;
+    margin: ${({ theme }) => theme.spacing(0.5)} 0;
+  }
+`;
+
+/** Скелетон блока карты тех же размеров: превью и подпись «Развернуть карту». */
+export const GroupMapSkeleton = () => (
+  <Block aria-hidden>
+    <PreviewSkeleton variant="rectangular" animation="wave" />
+    <HintSkeleton variant="text" />
+  </Block>
+);

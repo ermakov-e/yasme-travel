@@ -1,13 +1,16 @@
 import styled from "styled-components";
-import { Avatar } from "@mui/material";
+import { Skeleton } from "@mui/material";
 
 import type { Group } from "@entities";
 import { AddIconButton } from "@shared/ui/AddIconButton";
 import { glassSurface } from "@shared/ui/glass";
+import { SkeletonAvatar } from "@shared/ui/SkeletonAvatar";
+import { SkeletonImage } from "@shared/ui/SkeletonImage";
 import { pluralize } from "@shared/lib";
 
 // @spec groups-003
 // @spec platform-006
+// @spec platform-007
 
 const MAX_AVATARS = 3;
 
@@ -23,13 +26,11 @@ const Header = styled.header`
   ${glassSurface}
 `;
 
-const Cover = styled.img`
+const Cover = styled(SkeletonImage)`
   width: ${({ theme }) => theme.spacing(5)};
   height: ${({ theme }) => theme.spacing(5)};
   flex-shrink: 0;
-  object-fit: cover;
   border-radius: ${({ theme }) => theme.borderRadius.md};
-  background-color: ${({ theme }) => theme.colors.grey[100]};
 `;
 
 const Info = styled.div`
@@ -68,7 +69,7 @@ const Avatars = styled.div`
   }
 `;
 
-const MemberAvatar = styled(Avatar)`
+const MemberAvatar = styled(SkeletonAvatar)`
   && {
     width: ${({ theme }) => theme.spacing(2.5)};
     height: ${({ theme }) => theme.spacing(2.5)};
@@ -92,7 +93,7 @@ export const GroupHeader = ({ group, onAddAlbum }: GroupHeaderProps) => {
 
   return (
     <Header>
-      <Cover src={group.coverImage} alt="" />
+      <Cover src={group.coverImage} loading="eager" />
       <Info>
         <Name>{group.name}</Name>
         {count > 0 && (
@@ -112,3 +113,46 @@ export const GroupHeader = ({ group, onAddAlbum }: GroupHeaderProps) => {
     </Header>
   );
 };
+
+const CoverSkeleton = styled(Skeleton)`
+  && {
+    width: ${({ theme }) => theme.spacing(5)};
+    height: ${({ theme }) => theme.spacing(5)};
+    flex-shrink: 0;
+    border-radius: ${({ theme }) => theme.borderRadius.md};
+  }
+`;
+
+const NameSkeleton = styled(Skeleton)`
+  && {
+    width: 55%;
+    font-size: 1rem;
+  }
+`;
+
+const CaptionSkeleton = styled(Skeleton)`
+  && {
+    width: 35%;
+    font-size: 0.75rem;
+  }
+`;
+
+const ButtonSkeleton = styled(Skeleton)`
+  && {
+    width: ${({ theme }) => theme.spacing(3.75)};
+    height: ${({ theme }) => theme.spacing(3.75)};
+    flex-shrink: 0;
+  }
+`;
+
+/** Скелетон хедера той же высоты: обложка, название, строка участников. */
+export const GroupHeaderSkeleton = () => (
+  <Header aria-hidden>
+    <CoverSkeleton variant="rectangular" animation="wave" />
+    <Info>
+      <NameSkeleton variant="text" />
+      <CaptionSkeleton variant="text" />
+    </Info>
+    <ButtonSkeleton variant="circular" />
+  </Header>
+);
