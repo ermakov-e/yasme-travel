@@ -4,6 +4,7 @@ title: Альбомы и галерея
 status: done
 layer: widgets
 areas: [photos, groups]
+supersedes: [photos-001]
 files:
   - src/entities/photo/
   - src/features/photos/

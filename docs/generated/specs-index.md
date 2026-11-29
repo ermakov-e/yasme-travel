@@ -11,7 +11,7 @@
 | черновик | 3 |
 | согласована | 0 |
 | в работе | 0 |
-| готова | 12 |
+| готова | 13 |
 | устарела | 1 |
 
 ## Спеки
@@ -34,6 +34,7 @@
 | `platform-005` | Русификация и название приложения | готова | `app` | platform | 2026-11-29 | `docs/specs/platform/005-localization.md` |
 | `platform-006` | Стеклянные хедеры и таббар | готова | `shared` | platform, navigation | 2026-11-29 | `docs/specs/platform/006-glass-bars.md` |
 | `platform-007` | Скелетоны загрузки | готова | `shared` | platform, groups, photos | 2026-11-29 | `docs/specs/platform/007-skeletons.md` |
+| `platform-008` | Связи спек и текущее поведение | готова | `shared` | platform, docs | 2026-11-29 | `docs/specs/platform/008-spec-relations.md` |
 
 ## Легенда
 

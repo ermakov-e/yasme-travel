@@ -10,6 +10,7 @@
 | --- | --- |
 | `docs/generated/api.md` | RTK Query endpoints, MSW-моки и env-переменные |
 | `docs/generated/architecture-check.md` | Нарушения слоёв, дубли, покрытие спеками |
+| `docs/generated/current-behavior.md` | Текущие требования реализованных спек по областям |
 | `docs/generated/entities.md` | Типы и UI сущностей |
 | `docs/generated/fsd-tree.md` | Дерево `src`, слои и количество файлов |
 | `docs/generated/routes.md` | Маршруты и гварды из `src/app/router.tsx` |

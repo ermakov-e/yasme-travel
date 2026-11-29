@@ -24,6 +24,7 @@
 | `platform-005` | `index.html`<br>`src/pages/AuthPage/`<br>`src/pages/GroupsPage/`<br>`src/app/layouts/BottomNavigation/`<br>`src/entities/group/ui/GroupCard.tsx`<br>`src/shared/ui/Loading/`<br>`src/shared/ui/Error/`<br>`src/shared/mocks/handlers/groups.ts` | — | — |
 | `platform-006` | `index.html`<br>`src/app/styles/theme.ts`<br>`src/app/layouts/`<br>`src/widgets/group-header/`<br>`src/entities/photo/ui/PhotoGallery.tsx`<br>`src/shared/ui/AddIconButton/` | `src/shared/ui/glass.ts` | `src/app/layouts/BottomNavigation/BottomNavigation.tsx`<br>`src/entities/photo/ui/PhotoGallery.tsx`<br>`src/shared/ui/glass.ts`<br>`src/widgets/group-header/GroupHeader.tsx` |
 | `platform-007` | `src/shared/ui/LocationPicker/`<br>`src/shared/ui/index.ts`<br>`src/entities/group/`<br>`src/entities/album/ui/AlbumCard.tsx`<br>`src/entities/photo/ui/PhotoGallery.tsx`<br>`src/widgets/groups-list/`<br>`src/widgets/group-header/`<br>`src/widgets/group-map/`<br>`src/widgets/create-group-modal/steps/StepMembers.tsx`<br>`src/pages/GroupsPage/`<br>`src/pages/GroupPage/`<br>`src/pages/AlbumPage/`<br>`src/pages/FriendsPage/` | `src/shared/ui/SkeletonImage/`<br>`src/shared/ui/SkeletonAvatar/` | `src/pages/AlbumPage/AlbumPage.tsx`<br>`src/pages/FriendsPage/FriendsPage.tsx`<br>`src/pages/GroupPage/GroupPage.tsx`<br>`src/pages/GroupsPage/GroupsPage.tsx`<br>`src/shared/ui/SkeletonAvatar/SkeletonAvatar.tsx`<br>`src/shared/ui/SkeletonImage/SkeletonImage.tsx`<br>`src/widgets/create-group-modal/steps/StepMembers.tsx`<br>`src/widgets/group-header/GroupHeader.tsx`<br>`src/widgets/group-map/GroupMap.tsx`<br>`src/widgets/groups-list/GroupsList.tsx` |
+| `platform-008` | `scripts/docs/`<br>`docs/specs/`<br>`docs/agent/workflow.md`<br>`docs/generated/` | — | — |
 
 ## Код → спеки
 
@@ -33,19 +34,20 @@
 | `AGENTS.md` | `platform-001`, `platform-004` |
 | `docs/` | `platform-004` |
 | `docs/agent/` | `platform-001` |
+| `docs/agent/workflow.md` | `platform-008` |
 | `docs/api.md` | `platform-001` |
 | `docs/architecture.md` | `platform-001` |
 | `docs/decisions/` | `platform-001` |
-| `docs/generated/` | `platform-001` |
+| `docs/generated/` | `platform-001`, `platform-008` |
 | `docs/glossary.md` | `platform-001` |
 | `docs/README.md` | `platform-001` |
-| `docs/specs/` | `platform-001` |
+| `docs/specs/` | `platform-001`, `platform-008` |
 | `docs/state-management.md` | `platform-001` |
 | `docs/testing.md` | `platform-001` |
 | `index.html` | `platform-005`, `platform-006` |
 | `package.json` | `platform-001`, `platform-004` |
 | `README.md` | `platform-001`, `platform-004` |
-| `scripts/docs/` | `platform-001`, `platform-004` |
+| `scripts/docs/` | `platform-001`, `platform-004`, `platform-008` |
 | `src/app/layouts/` | `platform-006` |
 | `src/app/layouts/BottomNavigation/` | `groups-004`, `platform-002`, `platform-005` |
 | `src/app/layouts/BottomNavigation/BottomNavigation.tsx` | `platform-006` |

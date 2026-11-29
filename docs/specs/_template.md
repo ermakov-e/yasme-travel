@@ -4,6 +4,8 @@ title: Название задачи
 status: draft
 layer: features
 areas: [area]
+extends: []
+supersedes: []
 files: []
 planned: []
 tests: []

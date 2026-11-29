@@ -1,5 +1,8 @@
-import { SPEC_STATUSES, SPEC_STATUS_LABELS } from "./config.mjs";
+import path from "node:path";
+
+import { GENERATED_DIR, SPEC_STATUSES, SPEC_STATUS_LABELS } from "./config.mjs";
 import { mdTable, unique } from "./lib.mjs";
+import { parseRequirements, specArea, specLinks } from "./scanners/docs.mjs";
 
 const code = (value) => `\`${value}\``;
 
@@ -417,3 +420,91 @@ export const renderGeneratedReadme = (pages) =>
     "Документация отражает фактическое состояние кода (`router.tsx`, `*Slice.ts`, `*apiSlice.ts`, `shared/ui`, `mocks`). " +
       "Ручные пояснения живут в соседних документах `docs/*.md`, спеки — в `docs/specs/`, решения — в `docs/decisions/`.",
   );
+
+// ─── Текущее поведение (platform-008) ───────────────────────────────────────
+
+/** Ссылка на файл из docs/generated. */
+const fromGenerated = (file) => path.posix.relative(GENERATED_DIR, file);
+
+/** Относительные ссылки внутри спеки переписываются так, чтобы работать из docs/generated. */
+const rebaseLinks = (text, specFile) =>
+  text.replace(/(!?\[[^\]]*\]\()([^)\s]+)(\))/g, (match, open, target, close) => {
+    if (/^(https?:|mailto:|tel:|#)/i.test(target)) return match;
+    const [file, anchor] = target.split("#");
+    const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(specFile), file));
+    return `${open}${fromGenerated(resolved)}${anchor ? `#${anchor}` : ""}${close}`;
+  });
+
+/** Подзаголовки требований опускаются на уровень: спека — \`###\`, её разделы — \`####\`. */
+const demoteHeadings = (text) => text.replace(/^(#{3,5})\s/gm, "$1# ");
+
+const specTitleLink = (spec) =>
+  `[${spec.id} — ${spec.data.title ?? spec.id}](${fromGenerated(spec.file)})`;
+
+export const renderCurrentBehavior = (specs) => {
+  const superseded = new Set(specs.flatMap((spec) => specLinks(spec, "supersedes")));
+  const extendedBy = new Map();
+  for (const spec of specs) {
+    for (const id of specLinks(spec, "extends")) {
+      if (!extendedBy.has(id)) extendedBy.set(id, []);
+      extendedBy.get(id).push(spec.id);
+    }
+  }
+
+  const byId = (left, right) => left.id.localeCompare(right.id);
+  const isCurrent = (spec) => spec.data.status === "done" && !superseded.has(spec.id);
+  const current = specs.filter(isCurrent);
+  const areas = unique(current.map(specArea)).sort();
+
+  const renderSpec = (spec) => {
+    const { text, replaced } = parseRequirements(spec.body);
+    const notes = [];
+    const extendsIds = specLinks(spec, "extends");
+    const extendedIds = (extendedBy.get(spec.id) ?? []).slice().sort();
+    const supersedesIds = specLinks(spec, "supersedes");
+    if (supersedesIds.length > 0) notes.push(`Заменяет: ${supersedesIds.map(code).join(", ")}`);
+    if (extendsIds.length > 0) notes.push(`Дополняет: ${extendsIds.map(code).join(", ")}`);
+    if (extendedIds.length > 0) notes.push(`Дополняется: ${extendedIds.map(code).join(", ")}`);
+    if (replaced.length > 0) {
+      const by = unique(replaced.map((item) => item.by)).sort();
+      notes.push(`Заменено требований: ${replaced.length} (→ ${by.map(code).join(", ")})`);
+    }
+
+    return (
+      `### ${specTitleLink(spec)}\n\n` +
+      (notes.length > 0 ? `> ${notes.join(". ")}.\n\n` : "") +
+      `${demoteHeadings(rebaseLinks(text || "_Требований нет._", spec.file))}\n\n`
+    );
+  };
+
+  const inProgress = specs
+    .filter((spec) => ["approved", "in-progress"].includes(spec.data.status))
+    .sort(byId);
+
+  return (
+    header(
+      "Текущее поведение",
+      "Требования реализованных спек (`done`) по областям. Заменённые требования (`~~…~~ (заменено: id)`) и спеки из `supersedes` исключены.",
+    ) +
+    areas
+      .map((area) =>
+        section(
+          area,
+          current
+            .filter((spec) => specArea(spec) === area)
+            .sort(byId)
+            .map(renderSpec)
+            .join(""),
+        ),
+      )
+      .join("") +
+    section(
+      "В работе",
+      inProgress.length > 0
+        ? inProgress
+            .map((spec) => `- ${specTitleLink(spec)} — ${SPEC_STATUS_LABELS[spec.data.status]}`)
+            .join("\n")
+        : "_Нет._",
+    )
+  );
+};

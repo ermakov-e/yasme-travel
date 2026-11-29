@@ -22,6 +22,7 @@ import {
 import {
   renderApi,
   renderArchitectureCheck,
+  renderCurrentBehavior,
   renderEntities,
   renderGeneratedReadme,
   renderRoutes,
@@ -87,6 +88,10 @@ export const buildPages = () => {
     "docs/generated/specs-index.md": {
       description: "Все спеки со статусами",
       content: renderSpecsIndex(specs),
+    },
+    "docs/generated/current-behavior.md": {
+      description: "Текущие требования реализованных спек по областям",
+      content: renderCurrentBehavior(specs),
     },
     "docs/generated/traceability.md": {
       description: "Связь спек, файлов и маркеров `@spec`",

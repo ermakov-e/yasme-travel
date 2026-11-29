@@ -73,6 +73,8 @@ title: ${title}
 status: draft
 layer: ${flags.layer}
 areas: [${area}]
+extends: []
+supersedes: []
 files: []
 planned: []
 tests: []
