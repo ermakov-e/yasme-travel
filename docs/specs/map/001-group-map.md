@@ -6,7 +6,6 @@ layer: widgets
 areas: [map, groups]
 files:
   - src/widgets/Map/
-  - src/pages/MapPage/
   - src/shared/ui/LocationPicker/
   - src/features/autocomplete-address/
   - src/shared/mocks/handlers/groups.ts
@@ -41,7 +40,7 @@ updated: 2026-11-22
 ## FSD
 
 - `widgets/Map` — карта и маркеры.
-- `pages/MapPage` — компоновка и передача данных.
+- страница экрана карты — будет определена (прежняя `pages/MapPage` заменена на `pages/GroupPage`, где мини-карта реализована в [groups-003](../groups/003-group-details.md)).
 - `features/autocomplete-address` — обратное геокодирование (при необходимости).
 - `shared/ui/LocationPicker` — переиспользуемый выбор точки.
 
@@ -50,7 +49,6 @@ updated: 2026-11-22
 | Файл или каталог | Роль |
 |---|---|
 | `src/widgets/Map/` | карта |
-| `src/pages/MapPage/` | экран |
 | `src/shared/ui/LocationPicker/` | выбор точки |
 | `src/features/autocomplete-address/` | адрес по координатам |
 | `src/shared/mocks/handlers/groups.ts` | данные групп |

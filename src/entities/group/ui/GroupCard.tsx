@@ -85,7 +85,7 @@ export const GroupCard = ({ group, onClick }: GroupCardProps) => {
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="button"
-      aria-label={`Open group ${group.name}`}
+      aria-label={`Открыть группу ${group.name}`}
     >
       <CoverImage src={group.coverImage} alt={group.name} />
       <Content>
@@ -96,7 +96,7 @@ export const GroupCard = ({ group, onClick }: GroupCardProps) => {
               <MemberAvatar
                 key={member.id}
                 src={member.avatar}
-                alt="Member"
+                alt="Участник"
               />
             ))}
           </StyledAvatarGroup>

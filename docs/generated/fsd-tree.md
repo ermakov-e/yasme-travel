@@ -28,6 +28,12 @@ src/
     - styled.d.ts
     - theme.ts
 - entities/
+  - album/
+    - index.ts
+    - types.ts
+    - ui/
+      - AlbumCard.tsx
+      - index.ts
   - group/
     - index.ts
     - types.ts
@@ -36,10 +42,20 @@ src/
       - index.ts
   - index.ts
   - photo/
+    - index.ts
+    - lib/
+      - formatPhotoDate.ts
+      - useIsStuck.ts
+      - useTopVisibleDate.ts
     - types.ts
+    - ui/
+      - PhotoGallery.tsx
   - user/
     - types.ts
 - features/
+  - albums/
+    - apiSlice.ts
+    - index.ts
   - auth/
     - authSlice.ts
     - index.ts
@@ -54,7 +70,10 @@ src/
   - map/
     - index.ts
   - photos/
+    - apiSlice.ts
     - index.ts
+    - model/
+      - useUploadPhotos.ts
   - ui/
     - index.ts
     - ModalProvider.tsx
@@ -62,30 +81,38 @@ src/
 - index.css
 - main.tsx
 - pages/
+  - AlbumPage/
+    - AlbumPage.tsx
+    - index.ts
   - AuthPage/
     - AuthPage.tsx
+    - index.ts
+  - GroupPage/
+    - GroupPage.tsx
     - index.ts
   - GroupsPage/
     - GroupsPage.tsx
     - index.ts
-  - MapPage/
-    - index.ts
-    - MapPage.tsx
 - shared/
   - api/
     - apiSlice.ts
   - hooks/
     - index.ts
     - useDebounce.ts
+    - useFilePicker.tsx
   - mocks/
     - browser.ts
     - handlers/
+      - albums.ts
       - groups.ts
       - index.ts
     - index.ts
   - types/
     - index.ts
   - ui/
+    - AddIconButton/
+      - AddIconButton.tsx
+      - index.ts
     - AutocompleteAddress/
       - AutocompleteAddress.tsx
       - index.ts
@@ -111,10 +138,31 @@ src/
     - LocationPicker/
       - index.ts
       - LocationPicker.tsx
+    - MapView/
+      - index.ts
+      - MapView.tsx
     - modal/
       - index.ts
       - Modal.tsx
+    - WizardActions/
+      - index.ts
+      - WizardActions.tsx
+    - WizardHeader/
+      - index.ts
+      - WizardHeader.tsx
 - widgets/
+  - add-album-modal/
+    - AddAlbumModal.tsx
+    - index.ts
+    - model/
+      - form.ts
+    - steps/
+      - StepAlbumInfo.tsx
+      - StepAlbumLocation.tsx
+      - StepAlbumPhotos.tsx
+  - albums-carousel/
+    - AlbumsCarousel.tsx
+    - index.ts
   - create-group-modal/
     - CreateGroupModal.tsx
     - index.ts
@@ -123,16 +171,16 @@ src/
       - StepLocation.tsx
       - StepMembers.tsx
     - types.ts
-    - ui/
-      - ModalActions.tsx
-      - ModalHeader.tsx
     - validation.ts
+  - group-header/
+    - GroupHeader.tsx
+    - index.ts
+  - group-map/
+    - GroupMap.tsx
+    - index.ts
   - groups-list/
     - GroupsList.tsx
     - index.ts
-  - LocationModal/
-    - index.ts
-    - LocationModal.tsx
   - Map/
     - index.ts
     - Map.tsx
@@ -143,11 +191,11 @@ src/
 | Слой | Файлов TS/TSX |
 | --- | --- |
 | `app` | 14 |
-| `pages` | 6 |
-| `widgets` | 15 |
-| `features` | 13 |
-| `entities` | 7 |
-| `shared` | 27 |
+| `pages` | 8 |
+| `widgets` | 23 |
+| `features` | 17 |
+| `entities` | 16 |
+| `shared` | 37 |
 
 ## Правило зависимостей
 

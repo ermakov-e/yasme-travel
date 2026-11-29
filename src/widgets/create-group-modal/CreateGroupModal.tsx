@@ -6,9 +6,9 @@ import { useAppDispatch, useAppSelector } from "@app/hooks";
 import { closeModal } from "@features/ui/modalSlice";
 import { useGetFriendsQuery, useCreateGroupMutation } from "@features/groups";
 import { Modal } from "@shared/ui/modal";
+import { WizardHeader } from "@shared/ui/WizardHeader";
+import { WizardActions } from "@shared/ui/WizardActions";
 
-import { ModalHeader } from "./ui/ModalHeader";
-import { ModalActions } from "./ui/ModalActions";
 import { StepBasicInfo } from "./steps/StepBasicInfo";
 import { StepLocation } from "./steps/StepLocation";
 import { StepMembers } from "./steps/StepMembers";
@@ -79,7 +79,7 @@ export const CreateGroupModal = () => {
       open={isOpen}
       onClose={handleClose}
       title={
-        <ModalHeader
+        <WizardHeader
           title={STEP_TITLES[step - 1]}
           step={step}
           totalSteps={TOTAL_STEPS}
@@ -87,7 +87,7 @@ export const CreateGroupModal = () => {
         />
       }
       actions={
-        <ModalActions
+        <WizardActions
           isLastStep={step === TOTAL_STEPS}
           isSubmitting={isSubmitting}
           onNext={handleNext}

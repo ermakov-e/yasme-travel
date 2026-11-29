@@ -80,6 +80,7 @@ dispatch(closeModal()) — состояние сбрасывается
 - Локальный UI-state (шаг формы, выбранные друзья) живёт в компоненте модалки.
 - Состояние «какая модалка открыта» — глобальное, в `modalSlice`.
 - Новая модалка добавляется в `ModalName` и в `ModalProvider`.
+- Исключение: `add-album` (payload `{ groupId }`) рендерится страницей группы, чтобы не добавлять импорт `features → widgets` ([photos-002](specs/photos/002-albums-gallery.md)).
 
 ## Правила
 
@@ -95,4 +96,3 @@ dispatch(closeModal()) — состояние сбрасывается
 | Сессия не сохраняется в `localStorage` | [auth-002](specs/auth/002-session-persistence.md) |
 | `setupListeners` не вызван, refetch-опции неактивны | [platform/003](specs/platform/003-fsd-cleanup.md) |
 | `ModalProvider` зависит от widget напрямую | [platform/003](specs/platform/003-fsd-cleanup.md) |
-| `LocationModal` реагирует на любой `activeModal` | [map-001](specs/map/001-group-map.md) |

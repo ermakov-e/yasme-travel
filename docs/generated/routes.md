@@ -11,7 +11,8 @@
 | `/` | redirect | `Navigate` | — | — | `/auth` |
 | `/auth` | page | `AuthPage` | GuestGuard | — | — |
 | `/groups` | page | `GroupsPage` | AuthGuard | Layout | — |
-| `/groups/:id` | page | `MapPage` | AuthGuard | Layout | — |
+| `/groups/:id` | page | `GroupPage` | AuthGuard | Layout | — |
+| `/groups/:id/albums/:albumId` | page | `AlbumPage` | AuthGuard | Layout | — |
 
 ## Правила
 

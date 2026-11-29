@@ -17,21 +17,21 @@ const mockGroups: Group[] = [
   {
     id: '1',
     name: 'Поход в горы',
-    coverImage: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+    coverImage: 'https://picsum.photos/seed/group-elbrus/600/400',
     location: { lat: 43.3484, lng: 42.4502, address: 'Эльбрус, Россия' },
     members: [MOCK_FRIENDS[0], MOCK_FRIENDS[1], MOCK_FRIENDS[2]],
   },
   {
     id: '2',
     name: 'Байкал 2024',
-    coverImage: 'https://images.unsplash.com/photo-1520637836993-5cf82df7b948?w=400',
+    coverImage: 'https://picsum.photos/seed/group-baikal/600/400',
     location: { lat: 53.5587, lng: 108.165, address: 'Байкал, Иркутская область' },
     members: [MOCK_FRIENDS[3], MOCK_FRIENDS[4]],
   },
   {
     id: '3',
     name: 'Путешествие на Алтай',
-    coverImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400',
+    coverImage: 'https://picsum.photos/seed/group-altai/600/400',
     location: { lat: 51.9578, lng: 85.9603, address: 'Горно-Алтайск, Алтай' },
     members: [MOCK_FRIENDS[0], MOCK_FRIENDS[5], MOCK_FRIENDS[6]],
   },
@@ -43,6 +43,15 @@ export const groupsHandlers = [
   http.get(`${BASE_URL}/groups`, async () => {
     await delay(500);
     return HttpResponse.json(mockGroups);
+  }),
+
+  http.get(`${BASE_URL}/groups/:id`, async ({ params }) => {
+    await delay(400);
+    const group = mockGroups.find((g) => g.id === params.id);
+    if (!group) {
+      return HttpResponse.json({ message: 'Группа не найдена' }, { status: 404 });
+    }
+    return HttpResponse.json(group);
   }),
 
   http.get(`${BASE_URL}/friends`, async () => {
@@ -57,7 +66,7 @@ export const groupsHandlers = [
     const newGroup: Group = {
       id: String(Date.now()),
       name: body.name,
-      coverImage: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=400',
+      coverImage: 'https://picsum.photos/seed/group-new/600/400',
       location: body.location,
       members: MOCK_FRIENDS.filter((f) => body.memberIds.includes(f.id)),
     };

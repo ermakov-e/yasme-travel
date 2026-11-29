@@ -16,7 +16,7 @@ const LoadingContainer = styled.div<{ $fullHeight: boolean }>`
   ${({ $fullHeight }) => $fullHeight && 'min-height: 100vh;'}
 `;
 
-export const Loading = ({ message = 'Loading...', fullHeight = false }: LoadingProps) => {
+export const Loading = ({ message = 'Загрузка...', fullHeight = false }: LoadingProps) => {
   return (
     <LoadingContainer $fullHeight={fullHeight}>
       <CircularProgress />

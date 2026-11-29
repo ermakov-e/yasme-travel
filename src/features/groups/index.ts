@@ -1,2 +1,2 @@
-export { useGetGroupsQuery, useGetFriendsQuery, useCreateGroupMutation } from './apiSlice';
+export { useGetGroupsQuery, useGetGroupQuery, useGetFriendsQuery, useCreateGroupMutation } from './apiSlice';
 export type { CreateGroupPayload } from './apiSlice';

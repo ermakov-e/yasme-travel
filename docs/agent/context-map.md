@@ -20,8 +20,8 @@
 | Изменение доменной модели | [глоссарий](../glossary.md), [API](../api.md) | `src/entities` | типы, generated/entities, спеку |
 | UI-компонент в `shared/ui` | [UI-гайдлайны](../ui-guidelines.md), [component-guidelines](../component-guidelines.md) | `src/shared/ui`, `src/app/styles/theme.ts` | index.ts, generated/ui-kit, спеку |
 | Авторизация | [состояние](../state-management.md), спеки `auth/*` | `src/features/auth`, `src/app/providers`, `src/pages/AuthPage` | спеку, generated |
-| Карта / геолокация | спеки `map/*`, [API](../api.md) | `src/widgets/Map`, `src/pages/MapPage`, `shared/ui/LocationPicker`, `features/autocomplete-address` | спеку, generated |
-| Фотографии | спеки `photos/*` | `src/entities/photo`, `src/widgets/LocationModal`, `src/features/photos` | спеку, generated |
+| Карта / геолокация | спеки `map/*`, [API](../api.md) | `src/widgets/Map`, `src/widgets/group-map`, `shared/ui/MapView`, `shared/ui/LocationPicker`, `features/autocomplete-address` | спеку, generated |
+| Фотографии | спеки `photos/*` | `src/entities/photo`, `src/entities/album`, `src/features/photos`, `src/features/albums`, `src/widgets/add-album-modal`, `src/pages/AlbumPage` | спеку, generated |
 | Навигация и layout | [архитектура](../architecture.md), спека `platform/002` | `src/app/layouts` | спеку, generated |
 | Рефакторинг слоёв | [FSD](../fsd.md), [ADR-0002](../decisions/0002-fsd-boundary-check.md), спека `platform/003` | `generated/architecture-check.md` | ADR при новом решении, generated |
 | Документация | [правила спек](../specs/README.md), [workflow](workflow.md) | `scripts/docs` | generated, спеку `platform/001` |

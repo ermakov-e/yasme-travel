@@ -95,7 +95,7 @@ export const AuthPage = () => {
     e.preventDefault();
 
     if (!isFormValid) {
-      setError("Please fill in all fields");
+      setError("Заполните все поля");
       return;
     }
 
@@ -113,35 +113,35 @@ export const AuthPage = () => {
   return (
     <AuthContainer>
       <AuthCard variant="elevated">
-        <BrandTitle>Yasme Travel</BrandTitle>
+        <BrandTitle>Моменты</BrandTitle>
 
         <Form onSubmit={handleSubmit}>
           <Input
             required
             fullWidth
             id="login"
-            label="Login"
+            label="Логин"
             name="login"
             autoComplete="username"
             autoFocus
             value={loginValue}
             onChange={handleInputChange(setLoginValue)}
             error={!!error && loginValue.trim() === ""}
-            placeholder="Enter your login"
+            placeholder="Введите логин"
           />
 
           <Input
             required
             fullWidth
             name="password"
-            label="Password"
+            label="Пароль"
             type="password"
             id="password"
             autoComplete="current-password"
             value={password}
             onChange={handleInputChange(setPassword)}
             error={!!error && password.trim() === ""}
-            placeholder="Enter your password"
+            placeholder="Введите пароль"
           />
 
           {error && (
@@ -159,7 +159,7 @@ export const AuthPage = () => {
               disabled={!isFormValid}
               variant="primary"
             >
-              Sign In
+              Войти
             </Button>
           </SubmitWrapper>
         </Form>

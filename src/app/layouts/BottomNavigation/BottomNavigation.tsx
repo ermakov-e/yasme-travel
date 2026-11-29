@@ -6,9 +6,9 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const navItems = [
-  { label: 'Groups', icon: <ExploreIcon />, path: '/groups' },
-  { label: 'Friends', icon: <PeopleIcon />, path: '/friends' },
-  { label: 'Settings', icon: <SettingsIcon />, path: '/settings' },
+  { label: 'Группы', icon: <ExploreIcon />, path: '/groups' },
+  { label: 'Друзья', icon: <PeopleIcon />, path: '/friends' },
+  { label: 'Настройки', icon: <SettingsIcon />, path: '/settings' },
 ];
 
 const allowedPaths = ['/groups', '/friends', '/settings'];
@@ -59,7 +59,7 @@ export const BottomNavigation = () => {
 
   const currentValue = navItems.find((item) => 
     location.pathname.startsWith(item.path)
-  )?.label ?? 'Groups';
+  )?.label ?? 'Группы';
 
   const handleChange = (_: React.SyntheticEvent, newValue: string) => {
     const item = navItems.find((i) => i.label === newValue);

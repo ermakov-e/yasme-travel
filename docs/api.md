@@ -10,13 +10,15 @@
 
 - `baseUrl`: `import.meta.env.VITE_API_BASE_URL || "/api"`.
 - Авторизация: заголовок `Authorization: Bearer <token>` из `localStorage` (сейчас не используется, см. [auth-002](specs/auth/002-session-persistence.md)).
-- Теги кеша: `Auth`, `User`, `Group`, `Location`, `Photo`.
+- Теги кеша: `Auth`, `User`, `Group`, `Album`, `Location`, `Photo`.
 
 Эндпоинты фич добавляются через `api.injectEndpoints`:
 
 | Фича | Эндпоинты |
 |---|---|
-| `features/groups` | `getGroups`, `getFriends`, `createGroup` |
+| `features/groups` | `getGroups`, `getGroup`, `getFriends`, `createGroup` |
+| `features/albums` | `getAlbums`, `getAlbum`, `createAlbum` |
+| `features/photos` | `getGroupPhotos`, `getAlbumPhotos`, `uploadPhoto` |
 
 ### Геокодер
 
@@ -37,7 +39,8 @@
 | `GroupLocation` | `lat`, `lng`, `address?` |
 | `GroupMember` | `id`, `avatar` |
 | `User` | `id`, `email`, `name`, `createdAt` |
-| `Photo` | `id`, `groupId`, `url`, `createdAt` |
+| `Album` | `id`, `groupId`, `name`, `coverImage`, `location`, `photosCount`, `createdAt` |
+| `Photo` | `id`, `groupId`, `albumId`, `url`, `createdAt` |
 
 Полная расшифровка — [generated/entities.md](generated/entities.md).
 
@@ -53,6 +56,20 @@ interface CreateGroupPayload {
 
 Ответ — созданная `Group`, статус `201`.
 
+### Группа, альбомы и фото
+
+| Метод | URL | Тело | Ответ |
+|---|---|---|---|
+| `GET` | `/groups/:id` | — | `Group` / `404 { message }` |
+| `GET` | `/groups/:id/albums` | — | `Album[]`, новые первыми |
+| `POST` | `/groups/:id/albums` | multipart: `name`, `lat`, `lng`, `address?`, `cover` | `Album`, `201` |
+| `GET` | `/albums/:albumId` | — | `Album` / `404 { message }` |
+| `GET` | `/groups/:id/photos` | — | `Photo[]`, новые первыми |
+| `GET` | `/albums/:albumId/photos` | — | `Photo[]`, новые первыми |
+| `POST` | `/albums/:albumId/photos` | multipart: `file` (один файл) | `Photo`, `201` |
+
+Подробности — [photos-002](specs/photos/002-albums-gallery.md).
+
 ## Моки (MSW)
 
 Моки работают **только в dev** (`import.meta.env.DEV`) и перехватывают запросы к `VITE_API_BASE_URL`.
@@ -61,12 +78,14 @@ interface CreateGroupPayload {
 
 - `src/shared/mocks/browser.ts` — инициализация worker.
 - `src/shared/mocks/handlers/groups.ts` — обработчики групп и друзей.
+- `src/shared/mocks/handlers/albums.ts` — обработчики альбомов и фото.
 
 Поведение:
 
 - Данные хранятся в памяти модуля и сбрасываются при перезагрузке страницы.
 - Задержки имитируют сеть: 300–800 мс.
 - `POST /groups` добавляет группу в массив и возвращает `201`.
+- `POST /groups/:id/albums` и `POST /albums/:albumId/photos` принимают multipart, файлы отдаются как `blob:`-URL (`URL.createObjectURL`). Загрузка фото — 1000–2000 мс.
 - Неизвестные запросы пропускаются (`onUnhandledRequest: "bypass"`), поэтому геокодер ходит в реальный Яндекс.
 
 ### Добавление эндпоинта

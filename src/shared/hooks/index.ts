@@ -1,2 +1,2 @@
-// Shared hooks - placeholder for future implementation
-export {};
+export { useDebounce } from "./useDebounce";
+export { useFilePicker } from "./useFilePicker";

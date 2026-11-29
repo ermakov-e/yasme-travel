@@ -12,13 +12,15 @@
 | `auth-002` | `src/features/auth/authSlice.ts`<br>`src/app/store.ts`<br>`src/main.tsx`<br>`src/shared/api/apiSlice.ts` | `src/shared/lib/storage.ts` | — |
 | `groups-001` | `src/features/groups/`<br>`src/pages/GroupsPage/`<br>`src/widgets/groups-list/`<br>`src/entities/group/`<br>`src/shared/mocks/handlers/groups.ts` | — | `src/pages/GroupsPage/GroupsPage.tsx` |
 | `groups-002` | `src/widgets/create-group-modal/`<br>`src/features/groups/`<br>`src/features/autocomplete-address/`<br>`src/shared/ui/AutocompleteAddress/`<br>`src/shared/ui/LocationPicker/`<br>`src/shared/ui/ImageUploader/`<br>`src/shared/mocks/handlers/groups.ts` | — | `src/widgets/create-group-modal/CreateGroupModal.tsx` |
-| `groups-003` | `src/pages/MapPage/`<br>`src/features/groups/`<br>`src/entities/group/`<br>`src/shared/mocks/handlers/groups.ts` | — | — |
-| `map-001` | `src/widgets/Map/`<br>`src/pages/MapPage/`<br>`src/shared/ui/LocationPicker/`<br>`src/features/autocomplete-address/`<br>`src/shared/mocks/handlers/groups.ts` | — | — |
-| `photos-001` | `src/entities/photo/types.ts`<br>`src/widgets/LocationModal/`<br>`src/features/photos/index.ts` | `src/features/photos/apiSlice.ts`<br>`src/features/photos/ui/`<br>`src/shared/mocks/handlers/photos.ts` | — |
+| `groups-003` | `src/features/groups/`<br>`src/entities/group/`<br>`src/shared/mocks/handlers/groups.ts`<br>`src/app/router.tsx`<br>`src/app/layouts/Layout/Layout.tsx` | `src/pages/GroupPage/`<br>`src/widgets/group-header/`<br>`src/widgets/group-map/`<br>`src/widgets/albums-carousel/`<br>`src/shared/ui/MapView/`<br>`src/shared/ui/AddIconButton/` | `src/pages/GroupPage/GroupPage.tsx`<br>`src/shared/ui/MapView/MapView.tsx`<br>`src/widgets/albums-carousel/AlbumsCarousel.tsx`<br>`src/widgets/group-header/GroupHeader.tsx`<br>`src/widgets/group-map/GroupMap.tsx` |
+| `map-001` | `src/widgets/Map/`<br>`src/shared/ui/LocationPicker/`<br>`src/features/autocomplete-address/`<br>`src/shared/mocks/handlers/groups.ts` | — | — |
+| `photos-001` | `src/entities/photo/types.ts`<br>`src/features/photos/index.ts` | `src/features/photos/apiSlice.ts`<br>`src/features/photos/ui/`<br>`src/shared/mocks/handlers/photos.ts` | — |
+| `photos-002` | `src/entities/photo/`<br>`src/features/photos/`<br>`src/features/ui/modalSlice.ts`<br>`src/shared/api/apiSlice.ts`<br>`src/shared/ui/AutocompleteAddress/`<br>`src/shared/ui/LocationPicker/`<br>`src/shared/ui/ImageUploader/`<br>`src/shared/mocks/handlers/index.ts`<br>`src/widgets/create-group-modal/`<br>`src/app/router.tsx` | `src/entities/album/`<br>`src/features/albums/`<br>`src/widgets/add-album-modal/`<br>`src/pages/AlbumPage/`<br>`src/shared/ui/WizardHeader/`<br>`src/shared/ui/WizardActions/`<br>`src/shared/hooks/useFilePicker.tsx`<br>`src/shared/mocks/handlers/albums.ts` | `src/entities/photo/ui/PhotoGallery.tsx`<br>`src/features/albums/apiSlice.ts`<br>`src/features/photos/apiSlice.ts`<br>`src/features/photos/model/useUploadPhotos.ts`<br>`src/pages/AlbumPage/AlbumPage.tsx`<br>`src/shared/mocks/handlers/albums.ts`<br>`src/widgets/add-album-modal/AddAlbumModal.tsx` |
 | `platform-001` | `scripts/docs/`<br>`docs/agent/`<br>`docs/specs/`<br>`docs/generated/`<br>`docs/decisions/`<br>`docs/README.md`<br>`docs/architecture.md`<br>`docs/state-management.md`<br>`docs/api.md`<br>`docs/testing.md`<br>`docs/glossary.md`<br>`.env.example`<br>`AGENTS.md`<br>`README.md`<br>`package.json` | — | — |
 | `platform-002` | `src/app/layouts/BottomNavigation/`<br>`src/app/router.tsx` | `src/pages/FriendsPage/`<br>`src/pages/SettingsPage/` | — |
 | `platform-003` | `src/features/ui/ModalProvider.tsx`<br>`src/shared/ui/AutocompleteAddress/`<br>`src/shared/ui/LocationPicker/`<br>`src/shared/ui/modal/`<br>`src/shared/mocks/handlers/groups.ts`<br>`src/features/groups/types.ts`<br>`src/widgets/create-group-modal/types.ts`<br>`src/app/store.ts`<br>`src/features/autocomplete-address/types.ts` | — | — |
 | `platform-004` | `package.json`<br>`yarn.lock`<br>`README.md`<br>`AGENTS.md`<br>`docs/`<br>`scripts/docs/` | — | — |
+| `platform-005` | `index.html`<br>`src/pages/AuthPage/`<br>`src/pages/GroupsPage/`<br>`src/app/layouts/BottomNavigation/`<br>`src/entities/group/ui/GroupCard.tsx`<br>`src/shared/ui/Loading/`<br>`src/shared/ui/Error/`<br>`src/shared/mocks/handlers/groups.ts` | — | — |
 
 ## Код → спеки
 
@@ -37,40 +39,59 @@
 | `docs/specs/` | `platform-001` |
 | `docs/state-management.md` | `platform-001` |
 | `docs/testing.md` | `platform-001` |
+| `index.html` | `platform-005` |
 | `package.json` | `platform-001`, `platform-004` |
 | `README.md` | `platform-001`, `platform-004` |
 | `scripts/docs/` | `platform-001`, `platform-004` |
-| `src/app/layouts/BottomNavigation/` | `platform-002` |
+| `src/app/layouts/BottomNavigation/` | `platform-002`, `platform-005` |
+| `src/app/layouts/Layout/Layout.tsx` | `groups-003` |
 | `src/app/providers/` | `auth-001` |
-| `src/app/router.tsx` | `auth-001`, `platform-002` |
+| `src/app/router.tsx` | `auth-001`, `groups-003`, `photos-002`, `platform-002` |
 | `src/app/store.ts` | `auth-002`, `platform-003` |
 | `src/entities/group/` | `groups-001`, `groups-003` |
+| `src/entities/group/ui/GroupCard.tsx` | `platform-005` |
+| `src/entities/photo/` | `photos-002` |
 | `src/entities/photo/types.ts` | `photos-001` |
+| `src/entities/photo/ui/PhotoGallery.tsx` | `photos-002` |
+| `src/features/albums/apiSlice.ts` | `photos-002` |
 | `src/features/auth/` | `auth-001` |
 | `src/features/auth/authSlice.ts` | `auth-002` |
 | `src/features/autocomplete-address/` | `groups-002`, `map-001` |
 | `src/features/autocomplete-address/types.ts` | `platform-003` |
 | `src/features/groups/` | `groups-001`, `groups-002`, `groups-003` |
 | `src/features/groups/types.ts` | `platform-003` |
+| `src/features/photos/` | `photos-002` |
+| `src/features/photos/apiSlice.ts` | `photos-002` |
 | `src/features/photos/index.ts` | `photos-001` |
+| `src/features/photos/model/useUploadPhotos.ts` | `photos-002` |
 | `src/features/ui/ModalProvider.tsx` | `platform-003` |
+| `src/features/ui/modalSlice.ts` | `photos-002` |
 | `src/main.tsx` | `auth-002` |
-| `src/pages/AuthPage/` | `auth-001` |
+| `src/pages/AlbumPage/AlbumPage.tsx` | `photos-002` |
+| `src/pages/AuthPage/` | `auth-001`, `platform-005` |
 | `src/pages/AuthPage/AuthPage.tsx` | `auth-001` |
-| `src/pages/GroupsPage/` | `groups-001` |
+| `src/pages/GroupPage/GroupPage.tsx` | `groups-003` |
+| `src/pages/GroupsPage/` | `groups-001`, `platform-005` |
 | `src/pages/GroupsPage/GroupsPage.tsx` | `groups-001` |
-| `src/pages/MapPage/` | `groups-003`, `map-001` |
-| `src/shared/api/apiSlice.ts` | `auth-002` |
-| `src/shared/mocks/handlers/groups.ts` | `groups-001`, `groups-002`, `groups-003`, `map-001`, `platform-003` |
-| `src/shared/ui/AutocompleteAddress/` | `groups-002`, `platform-003` |
-| `src/shared/ui/ImageUploader/` | `groups-002` |
-| `src/shared/ui/LocationPicker/` | `groups-002`, `map-001`, `platform-003` |
+| `src/shared/api/apiSlice.ts` | `auth-002`, `photos-002` |
+| `src/shared/mocks/handlers/albums.ts` | `photos-002` |
+| `src/shared/mocks/handlers/groups.ts` | `groups-001`, `groups-002`, `groups-003`, `map-001`, `platform-003`, `platform-005` |
+| `src/shared/mocks/handlers/index.ts` | `photos-002` |
+| `src/shared/ui/AutocompleteAddress/` | `groups-002`, `photos-002`, `platform-003` |
+| `src/shared/ui/Error/` | `platform-005` |
+| `src/shared/ui/ImageUploader/` | `groups-002`, `photos-002` |
+| `src/shared/ui/Loading/` | `platform-005` |
+| `src/shared/ui/LocationPicker/` | `groups-002`, `map-001`, `photos-002`, `platform-003` |
+| `src/shared/ui/MapView/MapView.tsx` | `groups-003` |
 | `src/shared/ui/modal/` | `platform-003` |
-| `src/widgets/create-group-modal/` | `groups-002` |
+| `src/widgets/add-album-modal/AddAlbumModal.tsx` | `photos-002` |
+| `src/widgets/albums-carousel/AlbumsCarousel.tsx` | `groups-003` |
+| `src/widgets/create-group-modal/` | `groups-002`, `photos-002` |
 | `src/widgets/create-group-modal/CreateGroupModal.tsx` | `groups-002` |
 | `src/widgets/create-group-modal/types.ts` | `platform-003` |
+| `src/widgets/group-header/GroupHeader.tsx` | `groups-003` |
+| `src/widgets/group-map/GroupMap.tsx` | `groups-003` |
 | `src/widgets/groups-list/` | `groups-001` |
-| `src/widgets/LocationModal/` | `photos-001` |
 | `src/widgets/Map/` | `map-001` |
 | `yarn.lock` | `platform-004` |
 

@@ -15,7 +15,7 @@ export const api = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Auth', 'User', 'Group', 'Location', 'Photo'],
+  tagTypes: ['Auth', 'User', 'Group', 'Album', 'Location', 'Photo'],
   endpoints: () => ({}),
   refetchOnFocus: true,
   refetchOnReconnect: true,

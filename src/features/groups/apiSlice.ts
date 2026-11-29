@@ -14,6 +14,11 @@ export const groupsApi = api.injectEndpoints({
       providesTags: ['Group'],
     }),
 
+    getGroup: builder.query<Group, string>({
+      query: (id) => `/groups/${id}`,
+      providesTags: (_result, _error, id) => [{ type: 'Group', id }],
+    }),
+
     getFriends: builder.query<GroupMember[], void>({
       query: () => '/friends',
       providesTags: ['User'],
@@ -32,6 +37,7 @@ export const groupsApi = api.injectEndpoints({
 
 export const {
   useGetGroupsQuery,
+  useGetGroupQuery,
   useGetFriendsQuery,
   useCreateGroupMutation,
 } = groupsApi;

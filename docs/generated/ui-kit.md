@@ -22,6 +22,15 @@
 | `AutocompleteAddressProps` | тип | `src/shared/ui/AutocompleteAddress` |
 | `ImageUploader` | компонент | `src/shared/ui/ImageUploader` |
 | `ImageUploaderProps` | тип | `src/shared/ui/ImageUploader` |
+| `WizardHeader` | компонент | `src/shared/ui/WizardHeader` |
+| `WizardHeaderProps` | тип | `src/shared/ui/WizardHeader` |
+| `WizardActions` | компонент | `src/shared/ui/WizardActions` |
+| `WizardActionsProps` | тип | `src/shared/ui/WizardActions` |
+| `MapView` | компонент | `src/shared/ui/MapView` |
+| `MapViewProps` | тип | `src/shared/ui/MapView` |
+| `MapMarker` | тип | `src/shared/ui/MapView` |
+| `AddIconButton` | компонент | `src/shared/ui/AddIconButton` |
+| `AddIconButtonProps` | тип | `src/shared/ui/AddIconButton` |
 
 ## Каталоги без реэкспорта
 
@@ -29,5 +38,5 @@
 
 ## `shared/hooks` вне индекса
 
-- `src/shared/hooks/useDebounce.ts`
+_Все хуки реэкспортированы._
 

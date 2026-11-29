@@ -87,7 +87,8 @@ interface CreateGroupPayload {
 
 - Обложка не загружается на сервер, хотя обязательна в форме.
 - `CreateGroupFormData` и `AddressSuggestion` продублированы в нескольких слоях.
-- На `/groups/:id` кнопка «Add Location» открывает эту же модалку, а `LocationModal` реагирует на тот же `activeModal` — возможны два слоя одновременно.
+- ~~На `/groups/:id` кнопка «Add Location» открывает эту же модалку~~ — решено в [photos-002](../photos/002-albums-gallery.md): кнопка «Добавить альбом» открывает свой мастер, `LocationModal` удалена.
+- `ModalHeader` / `ModalActions` вынесены в `shared/ui/WizardHeader` / `shared/ui/WizardActions` ([photos-002](../photos/002-albums-gallery.md)).
 - Не решено, должен ли адрес быть обязательным при выборе точки на карте.
 
 ## Ссылки
