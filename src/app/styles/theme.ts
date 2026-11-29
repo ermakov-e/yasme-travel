@@ -234,6 +234,38 @@ export const styledTheme = {
     tabBar: '3.25rem',
   },
 
+  // Атмосферные фоны (Aura). Слои смешиваются с базовым цветом обёртки страницы (auth-003).
+  aura: {
+    // «Emerald Lens» (glass): тёмный изумрудный
+    emeraldLens: {
+      base: '#faf8f2',
+      layers: [
+        {
+          background:
+            'linear-gradient(135deg, rgba(2,44,34,0.95) 0%, rgba(6,78,59,0.7) 50%, rgba(4,120,87,0.5) 100%)',
+          blendMode: 'normal',
+          blur: null,
+        },
+        {
+          background: 'radial-gradient(circle at 40% 30%, rgba(16,185,129,0.5) 0%, transparent 40%)',
+          blendMode: 'multiply',
+          blur: { mobile: '138px', desktop: '198px' },
+        },
+        {
+          background: 'radial-gradient(circle at 60% 70%, rgba(52,211,153,0.35) 0%, transparent 35%)',
+          blendMode: 'multiply',
+          blur: { mobile: '125px', desktop: '180px' },
+        },
+        {
+          background:
+            'linear-gradient(45deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.02) 100%)',
+          blendMode: 'multiply',
+          blur: { mobile: '25px', desktop: '36px' },
+        },
+      ],
+    },
+  },
+
   spacing: (factor: number) => `${8 * factor}px`,
   
   breakpoints: {

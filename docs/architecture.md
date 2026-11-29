@@ -108,7 +108,7 @@ UI (pages / widgets)
 ## Известные особенности MVP
 
 - Авторизация моковая, без сохранения сессии: перезагрузка страницы разлогинивает ([auth-002](specs/auth/002-session-persistence.md)).
-- `setupListeners` не подключён, поэтому `refetchOnFocus` / `refetchOnReconnect` из `apiSlice` фактически не работают.
+- `setupListeners` подключён: при возврате на вкладку и в сеть обновляются активные запросы; снимок галереи от этого отключён ([photos-003](specs/photos/003-gallery-scale.md)).
 - На десктопе нет нижней навигации и других ссылок на «Друзья» и «Настройки» ([platform-002](specs/platform/002-navigation-shell.md)).
 - `widgets/Map` — заглушка для общей карты; на странице группы карта реализована через `shared/ui/MapView` ([groups-003](specs/groups/003-group-details.md), [map-001](specs/map/001-group-map.md)).
 - Загруженные фото и обложки альбомов в моке живут как `blob:`-URL и пропадают после перезагрузки ([photos-002](specs/photos/002-albums-gallery.md)).

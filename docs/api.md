@@ -18,7 +18,7 @@
 |---|---|
 | `features/groups` | `getGroups`, `getGroup`, `getFriends`, `createGroup` |
 | `features/albums` | `getAlbums`, `getAlbum`, `createAlbum` |
-| `features/photos` | `getGroupPhotos`, `getAlbumPhotos`, `uploadPhoto` |
+| `features/photos` | `getPhotoSummary`, `getPhotoPage`, `getRecentPhotos`, `uploadPhoto`; хуки `usePhotoFeed`, `usePrefetchPhotoFeed` |
 
 ### Геокодер
 
@@ -40,7 +40,10 @@
 | `GroupMember` | `id`, `name`, `avatar` |
 | `User` | `id`, `email`, `name`, `createdAt` |
 | `Album` | `id`, `groupId`, `name`, `coverImage`, `location`, `photosCount`, `createdAt` |
-| `Photo` | `id`, `groupId`, `albumId`, `url`, `createdAt` |
+| `Photo` | `id`, `groupId`, `albumId`, `createdAt`, `url`, `width`, `height`, `thumbs`, `thumbhash` |
+| `PhotoThumb` | `size`, `url` — квадратная миниатюра |
+| `PhotoSummary` | `total`, `until`, `months[]` (`month`, `count`) |
+| `PhotoPage` | `items`, `total` |
 
 Полная расшифровка — [generated/entities.md](generated/entities.md).
 
@@ -64,11 +67,14 @@ interface CreateGroupPayload {
 | `GET` | `/groups/:id/albums` | — | `Album[]`, новые первыми |
 | `POST` | `/groups/:id/albums` | multipart: `name`, `lat`, `lng`, `address?`, `cover` | `Album`, `201` |
 | `GET` | `/albums/:albumId` | — | `Album` / `404 { message }` |
-| `GET` | `/groups/:id/photos` | — | `Photo[]`, новые первыми |
-| `GET` | `/albums/:albumId/photos` | — | `Photo[]`, новые первыми |
+| `GET` | `/groups/:id/photos/summary`, `/albums/:albumId/photos/summary` | — | `PhotoSummary`: число фото, снимок `until`, месяцы |
+| `GET` | `/groups/:id/photos`, `/albums/:albumId/photos` | query: `offset`, `limit` (≤ 500), `until` | `PhotoPage` — страница снимка, `createdAt desc, id desc` |
+| `GET` | те же | query: `after` | `PhotoPage` — фото новее `after` |
 | `POST` | `/albums/:albumId/photos` | multipart: `file` (один файл) | `Photo`, `201` |
 
-Подробности — [photos-002](specs/photos/002-albums-gallery.md).
+Кеш-заголовки (обязательны для бэкенда): страница снимка с `until` — `private, max-age=31536000, immutable`; сводка и `after` — `private, no-cache`; `POST` — `no-store`; миниатюры и оригиналы — `public, max-age=31536000, immutable` по неизменяемым URL. Мок отдаёт те же заголовки, но MSW-ответы браузер не кеширует — это видно только с настоящим бэкендом.
+
+Подробности — [photos-002](specs/photos/002-albums-gallery.md), постраничная загрузка и миниатюры — [photos-003](specs/photos/003-gallery-scale.md) и [ADR-0006](decisions/0006-gallery-at-scale.md).
 
 ## Моки (MSW)
 
@@ -85,7 +91,8 @@ interface CreateGroupPayload {
 - Данные хранятся в памяти модуля и сбрасываются при перезагрузке страницы.
 - Задержки имитируют сеть: 300–800 мс.
 - `POST /groups` добавляет группу в массив и возвращает `201`.
-- `POST /groups/:id/albums` и `POST /albums/:albumId/photos` принимают multipart, файлы отдаются как `blob:`-URL (`URL.createObjectURL`). Загрузка фото — 1000–2000 мс.
+- `POST /groups/:id/albums` и `POST /albums/:albumId/photos` принимают multipart, файлы отдаются как `blob:`-URL (`URL.createObjectURL`). Загрузка фото — 1000–2000 мс; мок делает миниатюры 200/400 px (WebP через canvas) и считает ThumbHash, как будет делать бэкенд.
+- Фото хранятся в `photoStore.ts` (2100 у «Похода в горы», 60 у «Байкала»), обработчики — в `photos.ts`.
 - Неизвестные запросы пропускаются (`onUnhandledRequest: "bypass"`), поэтому геокодер ходит в реальный Яндекс.
 
 ### Добавление эндпоинта

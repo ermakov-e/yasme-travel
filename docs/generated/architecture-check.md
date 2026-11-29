@@ -48,7 +48,7 @@ _Нет._
 
 ## Покрытие спеками
 
-Покрыто **34 из 43** файлов бизнес-слоёв (features, pages, widgets, entities).
+Покрыто **41 из 49** файлов бизнес-слоёв (features, pages, widgets, entities).
 
 | Файл без спеки |
 | --- |
@@ -59,7 +59,6 @@ _Нет._
 | `src/widgets/add-album-modal/model/form.ts` |
 | `src/widgets/add-album-modal/steps/StepAlbumInfo.tsx` |
 | `src/widgets/add-album-modal/steps/StepAlbumLocation.tsx` |
-| `src/widgets/add-album-modal/steps/StepAlbumPhotos.tsx` |
 | `src/widgets/albums-carousel/AlbumsCarousel.tsx` |
 
 ## Маршруты и навигация

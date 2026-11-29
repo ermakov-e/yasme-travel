@@ -46,12 +46,16 @@ src/
   - photo/
     - index.ts
     - lib/
+      - findScrollParent.ts
       - formatPhotoDate.ts
+      - thumbs.ts
       - useIsStuck.ts
-      - useTopVisibleDate.ts
     - types.ts
     - ui/
+      - GalleryScrubber.tsx
+      - PhotoCell.tsx
       - PhotoGallery.tsx
+      - VirtualPhotoGrid.tsx
   - user/
     - types.ts
 - features/
@@ -75,6 +79,8 @@ src/
     - apiSlice.ts
     - index.ts
     - model/
+      - usePhotoFeed.ts
+      - usePrefetchPhotoFeed.ts
       - useUploadPhotos.ts
   - ui/
     - index.ts
@@ -117,12 +123,17 @@ src/
       - albums.ts
       - groups.ts
       - index.ts
+      - photos.ts
+      - photoStore.ts
     - index.ts
   - types/
     - index.ts
   - ui/
     - AddIconButton/
       - AddIconButton.tsx
+      - index.ts
+    - AuraBackground/
+      - AuraBackground.tsx
       - index.ts
     - AutocompleteAddress/
       - AutocompleteAddress.tsx
@@ -214,9 +225,9 @@ src/
 | `app` | 14 |
 | `pages` | 12 |
 | `widgets` | 23 |
-| `features` | 17 |
-| `entities` | 17 |
-| `shared` | 46 |
+| `features` | 19 |
+| `entities` | 21 |
+| `shared` | 50 |
 
 ## Правило зависимостей
 

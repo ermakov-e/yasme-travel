@@ -1,4 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { setupListeners } from "@reduxjs/toolkit/query";
 
 import { authReducer } from "@features/auth";
 import { modalReducer } from "@features/ui";
@@ -15,6 +16,10 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(api.middleware, autocompleteApi.middleware),
 });
+
+// refetchOnFocus / refetchOnReconnect из apiSlice работают только с этими слушателями.
+// Снимок галереи от них отключён в usePhotoFeed (photos-003).
+setupListeners(store.dispatch);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

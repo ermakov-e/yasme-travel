@@ -37,6 +37,9 @@
 | `SkeletonImageProps` | тип | `src/shared/ui/SkeletonImage` |
 | `SkeletonAvatar` | компонент | `src/shared/ui/SkeletonAvatar` |
 | `SkeletonAvatarProps` | тип | `src/shared/ui/SkeletonAvatar` |
+| `AuraBackground` | компонент | `src/shared/ui/AuraBackground` |
+| `AuraBackgroundProps` | тип | `src/shared/ui/AuraBackground` |
+| `AuraVariant` | тип | `src/shared/ui/AuraBackground` |
 
 ## Каталоги без реэкспорта
 

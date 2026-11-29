@@ -11,15 +11,15 @@ import { useAppDispatch } from "@app/hooks";
 import { openModal } from "@features/ui";
 import { useGetGroupQuery } from "@features/groups";
 import { useGetAlbumsQuery } from "@features/albums";
-import { useGetGroupPhotosQuery } from "@features/photos";
-import { PhotoGallery, type Album, type Photo } from "@entities";
+import { usePhotoFeed } from "@features/photos";
+import { PhotoGallery, type Album } from "@entities";
 import { Error } from "@shared/ui";
 
 // @spec groups-003
 // @spec platform-007
+// @spec photos-003
 
 const NO_ALBUMS: Album[] = [];
-const NO_PHOTOS: Photo[] = [];
 
 const Page = styled.div`
   display: flex;
@@ -48,9 +48,7 @@ export const GroupPage = () => {
   const { data: albums = NO_ALBUMS, isLoading: isAlbumsLoading } = useGetAlbumsQuery(id, {
     skip: !group,
   });
-  const { data: photos = NO_PHOTOS, isLoading: isPhotosLoading } = useGetGroupPhotosQuery(id, {
-    skip: !group,
-  });
+  const feed = usePhotoFeed(group ? { kind: "group", id: group.id } : null);
 
   const openAddAlbum = useCallback(() => {
     dispatch(openModal({ name: "add-album", payload: { groupId: id } }));
@@ -70,7 +68,7 @@ export const GroupPage = () => {
           <GroupMapSkeleton />
           <AlbumsCarousel albums={NO_ALBUMS} isLoading onAlbumClick={openAlbum} />
         </TopSection>
-        <PhotoGallery photos={NO_PHOTOS} isLoading />
+        <PhotoGallery {...feed} isLoading />
       </Page>
     );
   }
@@ -103,8 +101,7 @@ export const GroupPage = () => {
       </TopSection>
 
       <PhotoGallery
-        photos={photos}
-        isLoading={isPhotosLoading}
+        {...feed}
         onAdd={openAddAlbum}
         showAddOnlyWhenStuck
       />

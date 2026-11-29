@@ -4,6 +4,7 @@ import { Skeleton } from "@mui/material";
 import { ImageNotSupportedOutlined as BrokenIcon } from "@mui/icons-material";
 
 // @spec platform-007
+// @spec photos-003
 
 type Status = "loading" | "loaded" | "error";
 
@@ -35,6 +36,16 @@ const Placeholder = styled(Skeleton)`
   }
 `;
 
+/** Размытое превью (ThumbHash): маленькое изображение, растянутое на ячейку. */
+const PlaceholderImg = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+`;
+
 const ErrorState = styled.div`
   position: absolute;
   inset: 0;
@@ -54,13 +65,28 @@ export interface SkeletonImageProps {
   /** Размер, форма и позиционирование задаются родителем через styled(SkeletonImage). */
   readonly className?: string;
   readonly loading?: "lazy" | "eager";
+  /** Варианты размеров: «url 200w, url 400w». */
+  readonly srcSet?: string;
+  readonly sizes?: string;
+  /** data URL размытого превью; если есть — показывается вместо скелетона. */
+  readonly placeholder?: string;
+  readonly fetchPriority?: "high" | "low" | "auto";
 }
 
 /**
  * Картинка со скелетоном до загрузки файла и плавным проявлением.
  * При ошибке — серая заглушка с иконкой.
  */
-export const SkeletonImage = ({ src, alt = "", className, loading = "lazy" }: SkeletonImageProps) => {
+export const SkeletonImage = ({
+  src,
+  alt = "",
+  className,
+  loading = "lazy",
+  srcSet,
+  sizes,
+  placeholder,
+  fetchPriority,
+}: SkeletonImageProps) => {
   // Статус привязан к src: при смене картинки снова показывается скелетон.
   const [state, setState] = useState<{ src: string; status: Status }>({ src, status: "loading" });
   const status: Status = state.src === src ? state.status : "loading";
@@ -77,7 +103,12 @@ export const SkeletonImage = ({ src, alt = "", className, loading = "lazy" }: Sk
 
   return (
     <Wrapper className={className}>
-      {status === "loading" && <Placeholder variant="rectangular" animation="wave" />}
+      {status === "loading" &&
+        (placeholder ? (
+          <PlaceholderImg src={placeholder} alt="" aria-hidden />
+        ) : (
+          <Placeholder variant="rectangular" animation="wave" />
+        ))}
       {status === "error" ? (
         <ErrorState aria-label={alt || undefined}>
           <BrokenIcon />
@@ -86,8 +117,12 @@ export const SkeletonImage = ({ src, alt = "", className, loading = "lazy" }: Sk
         <Img
           ref={imgRef}
           src={src}
+          srcSet={srcSet}
+          sizes={sizes}
           alt={alt}
           loading={loading}
+          decoding="async"
+          fetchPriority={fetchPriority}
           $visible={status === "loaded"}
           onLoad={() => mark("loaded")}
           onError={() => mark("error")}

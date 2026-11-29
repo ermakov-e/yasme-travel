@@ -15,7 +15,7 @@
 
 Middleware: `api.middleware`, `autocompleteApi.middleware`
 
-setupListeners: **не подключён**
+setupListeners: подключён
 
 ## Слайсы
 

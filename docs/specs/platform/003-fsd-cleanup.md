@@ -40,7 +40,7 @@ updated: 2026-11-22
 
 - В `architecture-check.md` нет нарушений с критичностью `error`.
 - Нет дублей `AddressSuggestion` и `CreateGroupFormData`.
-- `setupListeners` подключён либо refetch-опции удалены из `apiSlice`.
+- ~~`setupListeners` подключён либо refetch-опции удалены из `apiSlice`.~~ (заменено: photos-003)
 - `LocationPicker` и `useDebounce` доступны через публичные индексы.
 - В изменённых компонентах нет `px`, hex и `rgba` вне темы.
 - Поведение приложения не меняется; сценарии [groups-002](../groups/002-create-group.md) проходят.
