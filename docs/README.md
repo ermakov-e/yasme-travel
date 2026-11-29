@@ -31,7 +31,7 @@
 | [decisions/](decisions/README.md) | Architecture Decision Records | вручную |
 | [specs/](specs/README.md) | Спеки задач | вручную, по шаблону |
 | [agent/](agent/README.md) | Workflow, роли, DoD, карта контекста | вручную |
-| [generated/](generated/README.md) | Маршруты, store, API, UI-кит, сущности, проверки | `yarn docs` |
+| [generated/](generated/README.md) | Маршруты, store, API, UI-кит, сущности, проверки, [текущее поведение](generated/current-behavior.md) по спекам | `yarn docs` |
 
 ## Правила
 

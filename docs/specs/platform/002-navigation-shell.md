@@ -4,6 +4,7 @@ title: Навигационный каркас
 status: done
 layer: app
 areas: [platform, navigation]
+extends: [groups-002]
 files:
   - src/app/layouts/BottomNavigation/
   - src/app/router.tsx

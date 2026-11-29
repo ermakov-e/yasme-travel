@@ -10,7 +10,13 @@ import {
   scanNavigationGaps,
   scanSpecFileProblems,
 } from "./scanners/architecture.mjs";
-import { scanDocLinks, scanMarkers, scanSpecSections, scanSpecs } from "./scanners/docs.mjs";
+import {
+  scanDocLinks,
+  scanMarkers,
+  scanSpecRelations,
+  scanSpecSections,
+  scanSpecs,
+} from "./scanners/docs.mjs";
 
 const strict = process.argv.includes("--strict");
 const errors = [];
@@ -66,6 +72,10 @@ for (const spec of specs) {
 
 for (const duplicate of scanDuplicateSpecIds(specs)) {
   errors.push(`Дубли ID спек: ${duplicate.id} — ${duplicate.files.join(", ")}`);
+}
+
+for (const problem of scanSpecRelations(specs)) {
+  errors.push(`${problem.file}: связи спек — ${problem.message}`);
 }
 
 for (const problem of scanSpecFileProblems(specs)) {

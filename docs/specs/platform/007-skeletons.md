@@ -4,6 +4,7 @@ title: Скелетоны загрузки
 status: done
 layer: shared
 areas: [platform, groups, photos]
+extends: [groups-001, groups-003, photos-002, platform-002]
 files:
   - src/shared/ui/LocationPicker/
   - src/shared/ui/index.ts

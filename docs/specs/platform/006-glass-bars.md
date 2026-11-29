@@ -4,6 +4,7 @@ title: Стеклянные хедеры и таббар
 status: done
 layer: shared
 areas: [platform, navigation]
+extends: [groups-003, photos-002]
 files:
   - index.html
   - src/app/styles/theme.ts
@@ -41,8 +42,9 @@ updated: 2026-11-29
 
 ### Хедер истории
 
+- Закреплён вверху (sticky), стеклянный.
 - Обложка 40px, название 1rem/600, ниже — до 3 аватаров по 20px и подпись «N участников».
-- «+» уменьшенного размера (`AddIconButton size="small"`).
+- Круглая кнопка «+» без текста (`aria-label` «Добавить альбом»), уменьшенного размера (`AddIconButton size="small"`); открывает мастер «Добавить альбом».
 
 ### Хедер галереи
 
