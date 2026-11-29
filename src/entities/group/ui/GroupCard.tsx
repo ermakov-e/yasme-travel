@@ -1,7 +1,9 @@
 import styled from 'styled-components';
-import { Avatar } from '@mui/material';
+import { Skeleton } from '@mui/material';
 
 import { pluralize } from '@shared/lib';
+import { SkeletonAvatar } from '@shared/ui/SkeletonAvatar';
+import { SkeletonImage } from '@shared/ui/SkeletonImage';
 
 import type { Group } from '../types';
 
@@ -50,13 +52,11 @@ const Card = styled.div`
   }
 `;
 
-const CoverImage = styled.img`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+const CoverImage = styled(SkeletonImage)`
+  && {
+    position: absolute;
+    inset: 0;
+  }
 `;
 
 const Content = styled.div`
@@ -101,7 +101,7 @@ const Members = styled.div`
   }
 `;
 
-const MemberAvatar = styled(Avatar)`
+const MemberAvatar = styled(SkeletonAvatar)`
   && {
     width: ${({ theme }) => theme.spacing(3)};
     height: ${({ theme }) => theme.spacing(3)};
@@ -150,7 +150,7 @@ export const GroupCard = ({ group, onClick }: GroupCardProps) => {
       role="button"
       aria-label={`Открыть историю ${group.name}`}
     >
-      <CoverImage src={group.coverImage} alt="" loading="lazy" />
+      <CoverImage src={group.coverImage} />
       <Content>
         <GroupName>{group.name}</GroupName>
         {stats && <Stats>{stats}</Stats>}
@@ -168,3 +168,50 @@ export const GroupCard = ({ group, onClick }: GroupCardProps) => {
     </Card>
   );
 };
+
+const SkeletonCard = styled.div`
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: ${({ theme }) => theme.borderRadius.lg};
+  background-color: ${({ theme }) => theme.colors.grey[100]};
+`;
+
+const SkeletonFill = styled(Skeleton)`
+  && {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+`;
+
+const SkeletonContent = styled.div`
+  position: absolute;
+  left: ${({ theme }) => theme.spacing(1.5)};
+  right: ${({ theme }) => theme.spacing(1.5)};
+  bottom: ${({ theme }) => theme.spacing(1.5)};
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing(0.5)};
+`;
+
+const AvatarSkeleton = styled(Skeleton)`
+  && {
+    width: ${({ theme }) => theme.spacing(3)};
+    height: ${({ theme }) => theme.spacing(3)};
+  }
+`;
+
+/** Скелетон карточки истории той же формы (4:5): обложка, название, счётчики, аватары. */
+export const GroupCardSkeleton = () => (
+  <SkeletonCard aria-hidden>
+    <SkeletonFill variant="rectangular" animation="wave" />
+    <SkeletonContent>
+      <Skeleton variant="text" width="75%" />
+      <Skeleton variant="text" width="50%" />
+      <AvatarSkeleton variant="circular" />
+    </SkeletonContent>
+  </SkeletonCard>
+);

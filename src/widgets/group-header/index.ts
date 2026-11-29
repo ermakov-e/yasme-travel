@@ -1,1 +1,1 @@
-export { GroupHeader } from "./GroupHeader";
+export { GroupHeader, GroupHeaderSkeleton } from "./GroupHeader";

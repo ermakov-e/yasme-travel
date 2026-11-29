@@ -1,8 +1,12 @@
-import { Avatar, Typography } from "@mui/material";
+import { Skeleton, Typography } from "@mui/material";
 import styled from "styled-components";
 
 import type { GroupMember } from "@entities/group";
-import { Loading } from "@shared/ui";
+import { SkeletonAvatar } from "@shared/ui/SkeletonAvatar";
+
+// @spec platform-007
+
+const SKELETON_FRIENDS = 6;
 
 const StepContent = styled.div`
   display: flex;
@@ -79,6 +83,36 @@ const FriendName = styled.span`
   color: ${({ theme }) => theme.colors.text.primary};
 `;
 
+const FriendAvatar = styled(SkeletonAvatar)`
+  && {
+    width: ${({ theme }) => theme.spacing(6.5)};
+    height: ${({ theme }) => theme.spacing(6.5)};
+  }
+`;
+
+const SkeletonItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(0.5)};
+  padding: ${({ theme }) => theme.spacing(0.75)};
+  border: 2px solid transparent;
+`;
+
+const AvatarSkeleton = styled(Skeleton)`
+  && {
+    width: ${({ theme }) => theme.spacing(6.5)};
+    height: ${({ theme }) => theme.spacing(6.5)};
+  }
+`;
+
+const NameSkeleton = styled(Skeleton)`
+  && {
+    width: ${({ theme }) => theme.spacing(5)};
+    font-size: 0.75rem;
+  }
+`;
+
 interface StepMembersProps {
   friends: GroupMember[];
   selectedIds: string[];
@@ -88,7 +122,6 @@ interface StepMembersProps {
 
 export const StepMembers = ({ friends, selectedIds, onToggle, isLoading }: StepMembersProps) => (
   <StepContent>
-    {isLoading && <Loading message="Загрузка друзей..." />}
     <LabelRow>
       <FieldLabel>Друзья</FieldLabel>
       {selectedIds.length > 0 && (
@@ -97,6 +130,13 @@ export const StepMembers = ({ friends, selectedIds, onToggle, isLoading }: StepM
     </LabelRow>
 
     <FriendsGrid>
+      {isLoading &&
+        Array.from({ length: SKELETON_FRIENDS }, (_, i) => (
+          <SkeletonItem key={i} aria-hidden>
+            <AvatarSkeleton variant="circular" animation="wave" />
+            <NameSkeleton variant="text" />
+          </SkeletonItem>
+        ))}
       {friends.map((friend) => {
         const isSelected = selectedIds.includes(friend.id);
         return (
@@ -108,7 +148,7 @@ export const StepMembers = ({ friends, selectedIds, onToggle, isLoading }: StepM
             aria-pressed={isSelected}
             aria-label={friend.name}
           >
-            <Avatar src={friend.avatar} alt="" sx={{ width: 52, height: 52 }} />
+            <FriendAvatar src={friend.avatar} />
             <FriendName>{friend.name}</FriendName>
             {isSelected && <SelectedBadge>✓</SelectedBadge>}
           </FriendItem>

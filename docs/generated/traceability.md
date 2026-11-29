@@ -23,6 +23,7 @@
 | `platform-004` | `package.json`<br>`yarn.lock`<br>`README.md`<br>`AGENTS.md`<br>`docs/`<br>`scripts/docs/` | — | — |
 | `platform-005` | `index.html`<br>`src/pages/AuthPage/`<br>`src/pages/GroupsPage/`<br>`src/app/layouts/BottomNavigation/`<br>`src/entities/group/ui/GroupCard.tsx`<br>`src/shared/ui/Loading/`<br>`src/shared/ui/Error/`<br>`src/shared/mocks/handlers/groups.ts` | — | — |
 | `platform-006` | `index.html`<br>`src/app/styles/theme.ts`<br>`src/app/layouts/`<br>`src/widgets/group-header/`<br>`src/entities/photo/ui/PhotoGallery.tsx`<br>`src/shared/ui/AddIconButton/` | `src/shared/ui/glass.ts` | `src/app/layouts/BottomNavigation/BottomNavigation.tsx`<br>`src/entities/photo/ui/PhotoGallery.tsx`<br>`src/shared/ui/glass.ts`<br>`src/widgets/group-header/GroupHeader.tsx` |
+| `platform-007` | `src/shared/ui/LocationPicker/`<br>`src/shared/ui/index.ts`<br>`src/entities/group/`<br>`src/entities/album/ui/AlbumCard.tsx`<br>`src/entities/photo/ui/PhotoGallery.tsx`<br>`src/widgets/groups-list/`<br>`src/widgets/group-header/`<br>`src/widgets/group-map/`<br>`src/widgets/create-group-modal/steps/StepMembers.tsx`<br>`src/pages/GroupsPage/`<br>`src/pages/GroupPage/`<br>`src/pages/AlbumPage/`<br>`src/pages/FriendsPage/` | `src/shared/ui/SkeletonImage/`<br>`src/shared/ui/SkeletonAvatar/` | `src/pages/AlbumPage/AlbumPage.tsx`<br>`src/pages/FriendsPage/FriendsPage.tsx`<br>`src/pages/GroupPage/GroupPage.tsx`<br>`src/pages/GroupsPage/GroupsPage.tsx`<br>`src/shared/ui/SkeletonAvatar/SkeletonAvatar.tsx`<br>`src/shared/ui/SkeletonImage/SkeletonImage.tsx`<br>`src/widgets/create-group-modal/steps/StepMembers.tsx`<br>`src/widgets/group-header/GroupHeader.tsx`<br>`src/widgets/group-map/GroupMap.tsx`<br>`src/widgets/groups-list/GroupsList.tsx` |
 
 ## Код → спеки
 
@@ -53,12 +54,13 @@
 | `src/app/router.tsx` | `auth-001`, `groups-003`, `photos-002`, `platform-002` |
 | `src/app/store.ts` | `auth-002`, `platform-003` |
 | `src/app/styles/theme.ts` | `groups-004`, `platform-006` |
-| `src/entities/group/` | `groups-001`, `groups-003`, `platform-002` |
+| `src/entities/album/ui/AlbumCard.tsx` | `platform-007` |
+| `src/entities/group/` | `groups-001`, `groups-003`, `platform-002`, `platform-007` |
 | `src/entities/group/types.ts` | `groups-004` |
 | `src/entities/group/ui/GroupCard.tsx` | `groups-004`, `platform-005` |
 | `src/entities/photo/` | `photos-002` |
 | `src/entities/photo/types.ts` | `photos-001` |
-| `src/entities/photo/ui/PhotoGallery.tsx` | `photos-002`, `platform-006` |
+| `src/entities/photo/ui/PhotoGallery.tsx` | `photos-002`, `platform-006`, `platform-007` |
 | `src/features/albums/apiSlice.ts` | `groups-004`, `photos-002` |
 | `src/features/auth/` | `auth-001`, `platform-002` |
 | `src/features/auth/authSlice.ts` | `auth-002` |
@@ -73,15 +75,16 @@
 | `src/features/ui/ModalProvider.tsx` | `platform-003` |
 | `src/features/ui/modalSlice.ts` | `photos-002` |
 | `src/main.tsx` | `auth-002` |
-| `src/pages/AlbumPage/` | `groups-004` |
-| `src/pages/AlbumPage/AlbumPage.tsx` | `photos-002` |
+| `src/pages/AlbumPage/` | `groups-004`, `platform-007` |
+| `src/pages/AlbumPage/AlbumPage.tsx` | `photos-002`, `platform-007` |
 | `src/pages/AuthPage/` | `auth-001`, `platform-005` |
 | `src/pages/AuthPage/AuthPage.tsx` | `auth-001` |
-| `src/pages/FriendsPage/FriendsPage.tsx` | `platform-002` |
-| `src/pages/GroupPage/` | `groups-004` |
-| `src/pages/GroupPage/GroupPage.tsx` | `groups-003` |
-| `src/pages/GroupsPage/` | `groups-001`, `groups-004`, `platform-002`, `platform-005` |
-| `src/pages/GroupsPage/GroupsPage.tsx` | `groups-001`, `groups-004` |
+| `src/pages/FriendsPage/` | `platform-007` |
+| `src/pages/FriendsPage/FriendsPage.tsx` | `platform-002`, `platform-007` |
+| `src/pages/GroupPage/` | `groups-004`, `platform-007` |
+| `src/pages/GroupPage/GroupPage.tsx` | `groups-003`, `platform-007` |
+| `src/pages/GroupsPage/` | `groups-001`, `groups-004`, `platform-002`, `platform-005`, `platform-007` |
+| `src/pages/GroupsPage/GroupsPage.tsx` | `groups-001`, `groups-004`, `platform-007` |
 | `src/pages/SettingsPage/SettingsPage.tsx` | `platform-002` |
 | `src/shared/api/apiSlice.ts` | `auth-002`, `photos-002` |
 | `src/shared/mocks/handlers/albums.ts` | `groups-004`, `photos-002` |
@@ -92,24 +95,27 @@
 | `src/shared/ui/Error/` | `platform-005` |
 | `src/shared/ui/glass.ts` | `platform-006` |
 | `src/shared/ui/ImageUploader/` | `groups-002`, `groups-004`, `photos-002` |
+| `src/shared/ui/index.ts` | `platform-007` |
 | `src/shared/ui/Loading/` | `platform-005` |
-| `src/shared/ui/LocationPicker/` | `groups-002`, `map-001`, `photos-002`, `platform-003` |
+| `src/shared/ui/LocationPicker/` | `groups-002`, `map-001`, `photos-002`, `platform-003`, `platform-007` |
 | `src/shared/ui/MapView/MapView.tsx` | `groups-003` |
 | `src/shared/ui/modal/` | `platform-003` |
 | `src/shared/ui/PageTitle/PageTitle.tsx` | `platform-002` |
+| `src/shared/ui/SkeletonAvatar/SkeletonAvatar.tsx` | `platform-007` |
+| `src/shared/ui/SkeletonImage/SkeletonImage.tsx` | `platform-007` |
 | `src/shared/ui/WizardActions/` | `groups-004` |
 | `src/widgets/add-album-modal/AddAlbumModal.tsx` | `photos-002` |
 | `src/widgets/albums-carousel/AlbumsCarousel.tsx` | `groups-003` |
 | `src/widgets/create-group-modal/` | `groups-002`, `groups-004`, `photos-002` |
 | `src/widgets/create-group-modal/CreateGroupModal.tsx` | `groups-002` |
-| `src/widgets/create-group-modal/steps/StepMembers.tsx` | `platform-002` |
+| `src/widgets/create-group-modal/steps/StepMembers.tsx` | `platform-002`, `platform-007` |
 | `src/widgets/create-group-modal/types.ts` | `platform-003` |
-| `src/widgets/group-header/` | `platform-002`, `platform-006` |
-| `src/widgets/group-header/GroupHeader.tsx` | `groups-003`, `platform-006` |
-| `src/widgets/group-map/` | `groups-004` |
-| `src/widgets/group-map/GroupMap.tsx` | `groups-003` |
-| `src/widgets/groups-list/` | `groups-001`, `groups-004` |
-| `src/widgets/groups-list/GroupsList.tsx` | `groups-004` |
+| `src/widgets/group-header/` | `platform-002`, `platform-006`, `platform-007` |
+| `src/widgets/group-header/GroupHeader.tsx` | `groups-003`, `platform-006`, `platform-007` |
+| `src/widgets/group-map/` | `groups-004`, `platform-007` |
+| `src/widgets/group-map/GroupMap.tsx` | `groups-003`, `platform-007` |
+| `src/widgets/groups-list/` | `groups-001`, `groups-004`, `platform-007` |
+| `src/widgets/groups-list/GroupsList.tsx` | `groups-004`, `platform-007` |
 | `src/widgets/Map/` | `map-001` |
 | `yarn.lock` | `platform-004` |
 

@@ -159,6 +159,12 @@ src/
     - PageTitle/
       - index.ts
       - PageTitle.tsx
+    - SkeletonAvatar/
+      - index.ts
+      - SkeletonAvatar.tsx
+    - SkeletonImage/
+      - index.ts
+      - SkeletonImage.tsx
     - WizardActions/
       - index.ts
       - WizardActions.tsx
@@ -210,7 +216,7 @@ src/
 | `widgets` | 23 |
 | `features` | 17 |
 | `entities` | 17 |
-| `shared` | 42 |
+| `shared` | 46 |
 
 ## Правило зависимостей
 

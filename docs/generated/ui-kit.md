@@ -33,6 +33,10 @@
 | `AddIconButtonProps` | тип | `src/shared/ui/AddIconButton` |
 | `PageTitle` | компонент | `src/shared/ui/PageTitle` |
 | `PageTitleProps` | тип | `src/shared/ui/PageTitle` |
+| `SkeletonImage` | компонент | `src/shared/ui/SkeletonImage` |
+| `SkeletonImageProps` | тип | `src/shared/ui/SkeletonImage` |
+| `SkeletonAvatar` | компонент | `src/shared/ui/SkeletonAvatar` |
+| `SkeletonAvatarProps` | тип | `src/shared/ui/SkeletonAvatar` |
 
 ## Каталоги без реэкспорта
 

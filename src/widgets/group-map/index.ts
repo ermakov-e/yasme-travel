@@ -1,1 +1,1 @@
-export { GroupMap } from "./GroupMap";
+export { GroupMap, GroupMapSkeleton } from "./GroupMap";

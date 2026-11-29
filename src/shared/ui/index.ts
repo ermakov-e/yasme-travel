@@ -22,3 +22,7 @@ export { AddIconButton } from "./AddIconButton";
 export type { AddIconButtonProps } from "./AddIconButton";
 export { PageTitle } from "./PageTitle";
 export type { PageTitleProps } from "./PageTitle";
+export { SkeletonImage } from "./SkeletonImage";
+export type { SkeletonImageProps } from "./SkeletonImage";
+export { SkeletonAvatar } from "./SkeletonAvatar";
+export type { SkeletonAvatarProps } from "./SkeletonAvatar";

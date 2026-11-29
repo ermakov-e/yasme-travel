@@ -48,14 +48,12 @@ _Нет._
 
 ## Покрытие спеками
 
-Покрыто **32 из 43** файлов бизнес-слоёв (features, pages, widgets, entities).
+Покрыто **34 из 43** файлов бизнес-слоёв (features, pages, widgets, entities).
 
 | Файл без спеки |
 | --- |
 | `src/entities/album/types.ts` |
-| `src/entities/album/ui/AlbumCard.tsx` |
 | `src/entities/user/types.ts` |
-| `src/pages/FriendsPage/FriendsPage.tsx` |
 | `src/pages/SettingsPage/SettingsPage.tsx` |
 | `src/widgets/add-album-modal/AddAlbumModal.tsx` |
 | `src/widgets/add-album-modal/model/form.ts` |

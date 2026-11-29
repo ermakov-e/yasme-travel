@@ -1,1 +1,1 @@
-export { GroupCard } from './GroupCard';
+export { GroupCard, GroupCardSkeleton } from './GroupCard';

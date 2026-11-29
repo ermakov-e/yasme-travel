@@ -1,5 +1,5 @@
 import "leaflet/dist/leaflet.css";
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -9,7 +9,7 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import styled from "styled-components";
-import { CircularProgress } from "@mui/material";
+import { CircularProgress, Skeleton } from "@mui/material";
 import { MyLocation as MyLocationIcon } from "@mui/icons-material";
 
 import { useLazyReverseGeocodeQuery } from "@features/autocomplete-address";
@@ -61,7 +61,22 @@ const Wrapper = styled.div`
   }
 `;
 
+/** Скелетон до загрузки тайлов, как у MapView (platform-007). */
+const TilesSkeleton = styled(Skeleton)`
+  && {
+    position: absolute;
+    inset: 0;
+    z-index: ${({ theme }) => theme.zIndex.dropdown};
+    width: 100%;
+    height: 100%;
+    transform: none;
+    border-radius: 0;
+    pointer-events: none;
+  }
+`;
+
 const MapInner = styled.div`
+  position: relative;
   height: 220px;
 
   ${({ theme }) => theme.breakpoints.up("sm")} {
@@ -158,6 +173,7 @@ const DEFAULT_CENTER: [number, number] = [51.6817336083052, 39.19447660446168]; 
 
 export const LocationPicker = ({ value, onChange }: LocationPickerProps) => {
   const [triggerReverseGeocode, { isFetching }] = useLazyReverseGeocodeQuery();
+  const [isTilesLoaded, setIsTilesLoaded] = useState(false);
 
   const handleMapClick = useCallback(
     async (lat: number, lng: number) => {
@@ -204,6 +220,7 @@ export const LocationPicker = ({ value, onChange }: LocationPickerProps) => {
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            eventHandlers={{ load: () => setIsTilesLoaded(true) }}
           />
           <MapClickHandler onMapClick={handleMapClick} />
           <MapCenterUpdater location={value} />
@@ -211,6 +228,7 @@ export const LocationPicker = ({ value, onChange }: LocationPickerProps) => {
             <Marker position={[value.lat, value.lng]} icon={markerIcon} />
           )}
         </MapContainer>
+        {!isTilesLoaded && <TilesSkeleton variant="rectangular" animation="wave" aria-label="Карта загружается" />}
       </MapInner>
 
       {isFetching && (

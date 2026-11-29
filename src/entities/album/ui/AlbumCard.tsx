@@ -1,6 +1,8 @@
 import styled from "styled-components";
 import { Skeleton } from "@mui/material";
 
+import { SkeletonImage } from "@shared/ui/SkeletonImage";
+
 import type { Album } from "../types";
 
 const CardButton = styled.button`
@@ -23,11 +25,9 @@ const CardButton = styled.button`
   }
 `;
 
-const Cover = styled.img`
+const Cover = styled(SkeletonImage)`
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
-  display: block;
   border-radius: ${({ theme }) => theme.borderRadius.lg};
   box-shadow: ${({ theme }) => theme.shadows.card};
   background-color: ${({ theme }) => theme.colors.grey[100]};
@@ -74,7 +74,7 @@ export const AlbumCard = ({ album, onClick }: AlbumCardProps) => (
     onClick={() => onClick?.(album.id)}
     aria-label={`Открыть альбом ${album.name}`}
   >
-    <Cover src={album.coverImage} alt={album.name} loading="lazy" />
+    <Cover src={album.coverImage} />
     <Name>{album.name}</Name>
     <Count>
       {album.photosCount} фото

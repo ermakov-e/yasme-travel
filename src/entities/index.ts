@@ -1,5 +1,5 @@
 export type { Group, GroupLocation, GroupMember } from './group/types';
-export { GroupCard } from './group/ui';
+export { GroupCard, GroupCardSkeleton } from './group/ui';
 export { countSharedGroups } from './group/lib/countSharedGroups';
 export type { Album } from './album/types';
 export { AlbumCard, AlbumCardSkeleton } from './album/ui';
