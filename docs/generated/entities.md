@@ -37,6 +37,7 @@
 | Поле | Тип | Обязательное |
 | --- | --- | --- |
 | `id` | `string` | да |
+| `name` | `string` | да |
 | `avatar` | `string` | да |
 
 
@@ -51,6 +52,8 @@
 | `coverImage` | `string` | да |
 | `location` | `GroupLocation` | да |
 | `members` | `GroupMember[]` | да |
+| `albumsCount` | `number` | да |
+| `photosCount` | `number` | да |
 
 
 ### Photo

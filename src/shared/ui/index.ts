@@ -20,3 +20,5 @@ export { MapView } from "./MapView";
 export type { MapViewProps, MapMarker } from "./MapView";
 export { AddIconButton } from "./AddIconButton";
 export type { AddIconButtonProps } from "./AddIconButton";
+export { PageTitle } from "./PageTitle";
+export type { PageTitleProps } from "./PageTitle";

@@ -61,22 +61,22 @@ export const GroupPage = () => {
   );
 
   if (isLoading) {
-    return <Loading message="Загружаем группу..." />;
+    return <Loading message="Загружаем историю..." />;
   }
 
   if (error || !group) {
     return isNotFound(error) || !error ? (
       <Error
-        message="Группа не найдена"
+        message="История не найдена"
         action={
           <Button component={Link} to="/groups">
-            К списку групп
+            К списку историй
           </Button>
         }
       />
     ) : (
       <Error
-        message="Не удалось загрузить группу"
+        message="Не удалось загрузить историю"
         onRetry={refetch}
         retryLabel="Повторить"
       />

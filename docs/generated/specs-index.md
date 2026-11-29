@@ -8,10 +8,10 @@
 
 | Статус | Количество |
 | --- | --- |
-| черновик | 4 |
+| черновик | 3 |
 | согласована | 0 |
 | в работе | 0 |
-| готова | 8 |
+| готова | 11 |
 | устарела | 1 |
 
 ## Спеки
@@ -23,14 +23,16 @@
 | `groups-001` | Список групп | готова | `pages` | groups | 2026-11-22 | `docs/specs/groups/001-groups-list.md` |
 | `groups-002` | Создание группы | готова | `widgets` | groups | 2026-11-22 | `docs/specs/groups/002-create-group.md` |
 | `groups-003` | Страница группы | готова | `pages` | groups, map, photos | 2026-11-29 | `docs/specs/groups/003-group-details.md` |
+| `groups-004` | Редизайн страницы «Общие истории» | готова | `pages` | groups | 2026-11-29 | `docs/specs/groups/004-stories-page.md` |
 | `map-001` | Карта группы | черновик | `widgets` | map, groups | 2026-11-22 | `docs/specs/map/001-group-map.md` |
 | `photos-001` | Фотографии группы | устарела | `features` | photos | 2026-11-29 | `docs/specs/photos/001-group-photos.md` |
 | `photos-002` | Альбомы и галерея | готова | `widgets` | photos, groups | 2026-11-29 | `docs/specs/photos/002-albums-gallery.md` |
 | `platform-001` | Контур документации и спек | готова | `shared` | platform, docs | 2026-11-22 | `docs/specs/platform/001-documentation-system.md` |
-| `platform-002` | Навигационный каркас | черновик | `app` | platform, navigation | 2026-11-22 | `docs/specs/platform/002-navigation-shell.md` |
+| `platform-002` | Навигационный каркас | готова | `app` | platform, navigation | 2026-11-29 | `docs/specs/platform/002-navigation-shell.md` |
 | `platform-003` | Приведение слоёв FSD в порядок | черновик | `shared` | platform, architecture | 2026-11-22 | `docs/specs/platform/003-fsd-cleanup.md` |
 | `platform-004` | Переход с pnpm на Yarn | готова | `shared` | platform, tooling | 2026-11-25 | `docs/specs/platform/004-yarn-migration.md` |
 | `platform-005` | Русификация и название приложения | готова | `app` | platform | 2026-11-29 | `docs/specs/platform/005-localization.md` |
+| `platform-006` | Стеклянные хедеры и таббар | готова | `shared` | platform, navigation | 2026-11-29 | `docs/specs/platform/006-glass-bars.md` |
 
 ## Легенда
 

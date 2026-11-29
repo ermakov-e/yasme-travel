@@ -70,6 +70,15 @@ const SelectedBadge = styled.span`
   line-height: 1;
 `;
 
+const FriendName = styled.span`
+  max-width: ${({ theme }) => theme.spacing(8)};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: ${({ theme }) => theme.colors.text.primary};
+`;
+
 interface StepMembersProps {
   friends: GroupMember[];
   selectedIds: string[];
@@ -97,9 +106,10 @@ export const StepMembers = ({ friends, selectedIds, onToggle, isLoading }: StepM
             $selected={isSelected}
             onClick={() => onToggle(friend.id)}
             aria-pressed={isSelected}
-            aria-label={`Друг ${friend.id}`}
+            aria-label={friend.name}
           >
-            <Avatar src={friend.avatar} sx={{ width: 52, height: 52 }} />
+            <Avatar src={friend.avatar} alt="" sx={{ width: 52, height: 52 }} />
+            <FriendName>{friend.name}</FriendName>
             {isSelected && <SelectedBadge>✓</SelectedBadge>}
           </FriendItem>
         );

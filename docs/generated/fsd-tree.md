@@ -36,6 +36,8 @@ src/
       - index.ts
   - group/
     - index.ts
+    - lib/
+      - countSharedGroups.ts
     - types.ts
     - ui/
       - GroupCard.tsx
@@ -87,12 +89,18 @@ src/
   - AuthPage/
     - AuthPage.tsx
     - index.ts
+  - FriendsPage/
+    - FriendsPage.tsx
+    - index.ts
   - GroupPage/
     - GroupPage.tsx
     - index.ts
   - GroupsPage/
     - GroupsPage.tsx
     - index.ts
+  - SettingsPage/
+    - index.ts
+    - SettingsPage.tsx
 - shared/
   - api/
     - apiSlice.ts
@@ -100,6 +108,9 @@ src/
     - index.ts
     - useDebounce.ts
     - useFilePicker.tsx
+  - lib/
+    - index.ts
+    - pluralize.ts
   - mocks/
     - browser.ts
     - handlers/
@@ -125,6 +136,7 @@ src/
       - index.ts
     - Error/
       - Error.tsx
+    - glass.ts
     - ImageUploader/
       - ImageUploader.tsx
       - index.ts
@@ -144,6 +156,9 @@ src/
     - modal/
       - index.ts
       - Modal.tsx
+    - PageTitle/
+      - index.ts
+      - PageTitle.tsx
     - WizardActions/
       - index.ts
       - WizardActions.tsx
@@ -191,11 +206,11 @@ src/
 | Слой | Файлов TS/TSX |
 | --- | --- |
 | `app` | 14 |
-| `pages` | 8 |
+| `pages` | 12 |
 | `widgets` | 23 |
 | `features` | 17 |
-| `entities` | 16 |
-| `shared` | 37 |
+| `entities` | 17 |
+| `shared` | 42 |
 
 ## Правило зависимостей
 

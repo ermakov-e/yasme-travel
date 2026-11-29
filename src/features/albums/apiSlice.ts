@@ -34,6 +34,8 @@ export const albumsApi = api.injectEndpoints({
       },
       invalidatesTags: (_result, _error, { groupId }) => [
         { type: 'Album', id: `group-${groupId}` },
+        // счётчики альбомов в карточках историй
+        'Group',
       ],
     }),
   }),

@@ -3,17 +3,24 @@ import { http, HttpResponse, delay } from 'msw';
 import type { Group, GroupMember } from '@entities';
 import type { CreateGroupPayload } from '@features/groups';
 
+import { getGroupStats } from './albums';
+
 const MOCK_FRIENDS: GroupMember[] = [
-  { id: '1', avatar: 'https://i.pravatar.cc/40?img=1' },
-  { id: '2', avatar: 'https://i.pravatar.cc/40?img=2' },
-  { id: '3', avatar: 'https://i.pravatar.cc/40?img=3' },
-  { id: '4', avatar: 'https://i.pravatar.cc/40?img=4' },
-  { id: '5', avatar: 'https://i.pravatar.cc/40?img=5' },
-  { id: '6', avatar: 'https://i.pravatar.cc/40?img=6' },
-  { id: '7', avatar: 'https://i.pravatar.cc/40?img=7' },
+  { id: '1', name: 'Анна', avatar: 'https://i.pravatar.cc/80?img=1' },
+  { id: '2', name: 'Максим', avatar: 'https://i.pravatar.cc/80?img=2' },
+  { id: '3', name: 'Ольга', avatar: 'https://i.pravatar.cc/80?img=3' },
+  { id: '4', name: 'Дмитрий', avatar: 'https://i.pravatar.cc/80?img=4' },
+  { id: '5', name: 'Катя', avatar: 'https://i.pravatar.cc/80?img=5' },
+  { id: '6', name: 'Сергей', avatar: 'https://i.pravatar.cc/80?img=6' },
+  { id: '7', name: 'Лена', avatar: 'https://i.pravatar.cc/80?img=7' },
+  { id: '8', name: 'Иван', avatar: 'https://i.pravatar.cc/80?img=8' },
 ];
 
-const mockGroups: Group[] = [
+type MockGroupRecord = Omit<Group, 'albumsCount' | 'photosCount'>;
+
+const withStats = (group: MockGroupRecord): Group => ({ ...group, ...getGroupStats(group.id) });
+
+const mockGroups: MockGroupRecord[] = [
   {
     id: '1',
     name: 'Поход в горы',
@@ -33,7 +40,7 @@ const mockGroups: Group[] = [
     name: 'Путешествие на Алтай',
     coverImage: 'https://picsum.photos/seed/group-altai/600/400',
     location: { lat: 51.9578, lng: 85.9603, address: 'Горно-Алтайск, Алтай' },
-    members: [MOCK_FRIENDS[0], MOCK_FRIENDS[5], MOCK_FRIENDS[6]],
+    members: [MOCK_FRIENDS[0], MOCK_FRIENDS[5], MOCK_FRIENDS[6], MOCK_FRIENDS[1], MOCK_FRIENDS[3]],
   },
 ];
 
@@ -42,16 +49,16 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 export const groupsHandlers = [
   http.get(`${BASE_URL}/groups`, async () => {
     await delay(500);
-    return HttpResponse.json(mockGroups);
+    return HttpResponse.json(mockGroups.map(withStats));
   }),
 
   http.get(`${BASE_URL}/groups/:id`, async ({ params }) => {
     await delay(400);
     const group = mockGroups.find((g) => g.id === params.id);
     if (!group) {
-      return HttpResponse.json({ message: 'Группа не найдена' }, { status: 404 });
+      return HttpResponse.json({ message: 'История не найдена' }, { status: 404 });
     }
-    return HttpResponse.json(group);
+    return HttpResponse.json(withStats(group));
   }),
 
   http.get(`${BASE_URL}/friends`, async () => {
@@ -63,7 +70,7 @@ export const groupsHandlers = [
     await delay(800);
     const body = (await request.json()) as CreateGroupPayload;
 
-    const newGroup: Group = {
+    const newGroup: MockGroupRecord = {
       id: String(Date.now()),
       name: body.name,
       coverImage: 'https://picsum.photos/seed/group-new/600/400',
@@ -72,6 +79,6 @@ export const groupsHandlers = [
     };
 
     mockGroups.push(newGroup);
-    return HttpResponse.json(newGroup, { status: 201 });
+    return HttpResponse.json(withStats(newGroup), { status: 201 });
   }),
 ];

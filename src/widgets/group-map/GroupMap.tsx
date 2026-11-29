@@ -118,7 +118,7 @@ export const GroupMap = ({ group, albums }: GroupMapProps) => {
   const open = () => setIsOpen(true);
 
   return (
-    <Block aria-label="Карта группы">
+    <Block aria-label="Карта истории">
       <PreviewButton type="button" onClick={open} aria-label="Открыть карту на весь экран">
         <PreviewMap markers={markers} interactive={false} />
       </PreviewButton>

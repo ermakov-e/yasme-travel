@@ -6,6 +6,7 @@ export interface GroupLocation {
 
 export interface GroupMember {
   id: string;
+  name: string;
   avatar: string;
 }
 
@@ -15,4 +16,8 @@ export interface Group {
   coverImage: string;
   location: GroupLocation;
   members: GroupMember[];
+  /** Сколько альбомов в истории. */
+  albumsCount: number;
+  /** Сколько фото во всех альбомах истории. */
+  photosCount: number;
 }

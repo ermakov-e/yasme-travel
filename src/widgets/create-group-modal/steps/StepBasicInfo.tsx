@@ -62,7 +62,7 @@ export const StepBasicInfo = ({ control, errors }: StepBasicInfoProps) => (
     </CoverCenter>
 
     <FieldGroup>
-      <FieldLabel htmlFor="group-name">Название группы</FieldLabel>
+      <FieldLabel htmlFor="group-name">Название истории</FieldLabel>
       <Controller
         name="name"
         control={control}

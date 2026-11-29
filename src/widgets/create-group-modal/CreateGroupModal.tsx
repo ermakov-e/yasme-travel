@@ -19,7 +19,7 @@ import { createGroupSchema } from "./validation";
 
 const TOTAL_STEPS = 3;
 
-const STEP_TITLES = ["Новая группа", "Место встречи", "Участники"];
+const STEP_TITLES = ["Новая история", "Место встречи", "Участники"];
 
 export const CreateGroupModal = () => {
   const dispatch = useAppDispatch();

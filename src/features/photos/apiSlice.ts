@@ -45,10 +45,11 @@ export const photosApi = api.injectEndpoints({
           // ошибка обрабатывается в useUploadPhotos
         }
       },
-      // Счётчик фото в карточках альбомов.
+      // Счётчики фото в карточках альбомов и историй.
       invalidatesTags: (_result, _error, { groupId, albumId }) => [
         { type: 'Album', id: `group-${groupId}` },
         { type: 'Album', id: albumId },
+        'Group',
       ],
     }),
   }),

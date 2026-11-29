@@ -215,9 +215,25 @@ export const styledTheme = {
       light: `${emerald[500]}08`,
       medium: `${emerald[500]}12`,
       dark: `${emerald[500]}20`,
+      // Затемнение под текстом поверх фото (карточки историй)
+      scrim: `linear-gradient(180deg, ${teal[900]}00 35%, ${teal[900]}B3 100%)`,
     },
   },
   
+  // Стеклянные панели (таббар, sticky-хедеры) в духе iOS
+  glass: {
+    // Мятный, как фон приложения (#FAFFFE), 80%
+    background: 'rgba(250, 255, 254, 0.8)',
+    // Тонкая линия-разделитель вместо тени
+    hairline: `0.5px solid ${teal[900]}1F`,
+    // Без усиления насыщенности: иначе цвета под панелью «кислят»
+    backdropFilter: 'blur(20px)',
+  },
+
+  sizes: {
+    tabBar: '3.25rem',
+  },
+
   spacing: (factor: number) => `${8 * factor}px`,
   
   breakpoints: {

@@ -13,6 +13,8 @@
 | `/groups` | page | `GroupsPage` | AuthGuard | Layout | — |
 | `/groups/:id` | page | `GroupPage` | AuthGuard | Layout | — |
 | `/groups/:id/albums/:albumId` | page | `AlbumPage` | AuthGuard | Layout | — |
+| `/friends` | page | `FriendsPage` | AuthGuard | Layout | — |
+| `/settings` | page | `SettingsPage` | AuthGuard | Layout | — |
 
 ## Правила
 
