@@ -181,7 +181,7 @@ export const ImageUploader = ({
       >
         <AvatarRing className="avatar-ring" $hasImage={!!value}>
           {value ? (
-            <AvatarImage src={value.preview} alt="Обложка группы" />
+            <AvatarImage src={value.preview} alt="Обложка" />
           ) : (
             <PlaceholderIcon />
           )}

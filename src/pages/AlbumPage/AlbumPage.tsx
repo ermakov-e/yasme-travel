@@ -57,7 +57,7 @@ export const AlbumPage = () => {
         message="Альбом не найден"
         action={
           <Button component={Link} to={`/groups/${id}`}>
-            К группе
+            К истории
           </Button>
         }
       />

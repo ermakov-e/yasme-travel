@@ -18,11 +18,13 @@ export interface AddIconButtonProps {
   /** Обязательная подпись для скринридеров: у кнопки нет текста. */
   readonly label: string;
   readonly onClick: () => void;
+  /** small — для компактных хедеров. */
+  readonly size?: "small" | "medium";
 }
 
 /** Круглая кнопка «+» без текста. */
-export const AddIconButton = ({ label, onClick }: AddIconButtonProps) => (
-  <StyledIconButton onClick={onClick} aria-label={label} title={label}>
-    <AddIcon />
+export const AddIconButton = ({ label, onClick, size = "medium" }: AddIconButtonProps) => (
+  <StyledIconButton onClick={onClick} aria-label={label} title={label} size={size}>
+    <AddIcon fontSize={size} />
   </StyledIconButton>
 );

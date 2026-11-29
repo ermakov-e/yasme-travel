@@ -78,6 +78,12 @@ const withCount = (album: MockAlbumRecord) => ({
   photosCount: mockPhotos.filter((p) => p.albumId === album.id).length,
 });
 
+/** Счётчики для карточек и страницы истории. */
+export const getGroupStats = (groupId: string) => ({
+  albumsCount: mockAlbums.filter((a) => a.groupId === groupId).length,
+  photosCount: mockPhotos.filter((p) => p.groupId === groupId).length,
+});
+
 export const albumsHandlers = [
   http.get(`${BASE_URL}/groups/:id/albums`, async ({ params }) => {
     await delay(500);

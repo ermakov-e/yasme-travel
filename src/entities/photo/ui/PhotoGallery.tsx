@@ -7,6 +7,7 @@ import {
 } from "@mui/icons-material";
 
 import { AddIconButton } from "@shared/ui/AddIconButton";
+import { glassSurface } from "@shared/ui/glass";
 
 import type { Photo } from "../types";
 import { formatPhotoDate } from "../lib/formatPhotoDate";
@@ -14,6 +15,7 @@ import { PHOTO_DATE_ATTRIBUTE, useTopVisibleDate } from "../lib/useTopVisibleDat
 import { useIsStuck } from "../lib/useIsStuck";
 
 // @spec photos-002
+// @spec platform-006
 
 const LOADING_SKELETONS = 9;
 
@@ -22,6 +24,7 @@ const Section = styled.section`
   flex-direction: column;
 `;
 
+/** Компактный хедер: «Назад» и заголовок слева (в линию с остальными блоками), «+» справа. */
 const Header = styled.header`
   position: sticky;
   top: 0;
@@ -29,9 +32,10 @@ const Header = styled.header`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing(1)};
-  padding: ${({ theme }) => theme.spacing(1.5)} ${({ theme }) => theme.spacing(2)};
-  background-color: ${({ theme }) => theme.colors.background.paper};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border.light};
+  min-height: ${({ theme }) => theme.spacing(6.5)};
+  padding: ${({ theme }) => theme.spacing(0.75)} ${({ theme }) => theme.spacing(2)};
+  border-bottom: ${({ theme }) => theme.glass.hairline};
+  ${glassSurface}
 `;
 
 const Titles = styled.div`
@@ -43,17 +47,18 @@ const Titles = styled.div`
 
 const Title = styled.h2`
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-family: ${({ theme }) => theme.typography.fontFamily};
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: ${({ theme }) => theme.colors.text.primary};
 `;
 
 const DateText = styled.span`
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  min-height: 1.4em;
-  color: ${({ theme }) => theme.colors.text.secondary};
+  font-size: 0.75rem;
+  line-height: 1.3;
+  min-height: 1.3em;
+  color: ${({ theme }) => theme.colors.grey[500]};
 `;
 
 const Grid = styled.div`
@@ -178,7 +183,7 @@ export const PhotoGallery = ({
       <StickySentinel ref={sentinelRef} aria-hidden />
       <Header ref={headerRef}>
         {onBack && (
-          <IconButton onClick={onBack} aria-label="Назад" edge="start">
+          <IconButton onClick={onBack} aria-label="Назад" size="small" edge="start">
             <ArrowBackIcon />
           </IconButton>
         )}
@@ -188,7 +193,7 @@ export const PhotoGallery = ({
         </Titles>
         {onAdd && (
           <AddSlot $visible={isAddVisible}>
-            <AddIconButton onClick={onAdd} label="Добавить фото" />
+            <AddIconButton onClick={onAdd} label="Добавить фото" size="small" />
           </AddSlot>
         )}
       </Header>

@@ -32,7 +32,7 @@ export const WizardActions = ({
   onNext,
   onClose,
   onSubmit,
-  submitLabel = "Создать группу",
+  submitLabel = "Создать историю",
   nextLabel = "Далее",
   isNextDisabled = false,
   showCancel = true,

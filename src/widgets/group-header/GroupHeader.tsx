@@ -1,12 +1,15 @@
 import styled from "styled-components";
-import { Avatar, AvatarGroup } from "@mui/material";
+import { Avatar } from "@mui/material";
 
 import type { Group } from "@entities";
 import { AddIconButton } from "@shared/ui/AddIconButton";
+import { glassSurface } from "@shared/ui/glass";
+import { pluralize } from "@shared/lib";
 
 // @spec groups-003
+// @spec platform-006
 
-const MAX_AVATARS = 4;
+const MAX_AVATARS = 3;
 
 const Header = styled.header`
   position: sticky;
@@ -14,52 +17,69 @@ const Header = styled.header`
   z-index: ${({ theme }) => theme.zIndex.sticky};
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing(1.5)};
-  padding: ${({ theme }) => theme.spacing(1.5)} ${({ theme }) => theme.spacing(2)};
-  background-color: ${({ theme }) => theme.colors.background.paper};
-  box-shadow: ${({ theme }) => theme.shadows.sm};
+  gap: ${({ theme }) => theme.spacing(1.25)};
+  padding: ${({ theme }) => theme.spacing(1)} ${({ theme }) => theme.spacing(2)};
+  border-bottom: ${({ theme }) => theme.glass.hairline};
+  ${glassSurface}
 `;
 
 const Cover = styled.img`
-  width: ${({ theme }) => theme.spacing(7)};
-  height: ${({ theme }) => theme.spacing(7)};
+  width: ${({ theme }) => theme.spacing(5)};
+  height: ${({ theme }) => theme.spacing(5)};
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: ${({ theme }) => theme.borderRadius.lg};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
   background-color: ${({ theme }) => theme.colors.grey[100]};
 `;
 
 const Info = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.spacing(0.5)};
+  gap: ${({ theme }) => theme.spacing(0.25)};
   flex: 1;
   min-width: 0;
 `;
 
 const Name = styled.h1`
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-family: ${({ theme }) => theme.typography.fontFamily};
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: ${({ theme }) => theme.colors.text.primary};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `;
 
-const Members = styled(AvatarGroup)`
-  && {
-    justify-content: flex-end;
-    align-self: flex-start;
-  }
+const MembersRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(0.75)};
+  min-width: 0;
+`;
 
-  & .MuiAvatar-root {
-    width: ${({ theme }) => theme.spacing(3)};
-    height: ${({ theme }) => theme.spacing(3)};
-    font-size: 0.6875rem;
-    border: 2px solid ${({ theme }) => theme.colors.background.paper};
+const Avatars = styled.div`
+  display: flex;
+  flex-shrink: 0;
+
+  & > * + * {
+    margin-left: -${({ theme }) => theme.spacing(0.75)};
   }
+`;
+
+const MemberAvatar = styled(Avatar)`
+  && {
+    width: ${({ theme }) => theme.spacing(2.5)};
+    height: ${({ theme }) => theme.spacing(2.5)};
+    border: 1.5px solid ${({ theme }) => theme.colors.background.paper};
+  }
+`;
+
+const MembersCaption = styled.span`
+  font-size: 0.75rem;
+  color: ${({ theme }) => theme.colors.grey[500]};
+  white-space: nowrap;
 `;
 
 interface GroupHeaderProps {
@@ -67,19 +87,28 @@ interface GroupHeaderProps {
   readonly onAddAlbum: () => void;
 }
 
-export const GroupHeader = ({ group, onAddAlbum }: GroupHeaderProps) => (
-  <Header>
-    <Cover src={group.coverImage} alt={group.name} />
-    <Info>
-      <Name>{group.name}</Name>
-      {group.members.length > 0 && (
-        <Members max={MAX_AVATARS} aria-label={`Участников: ${group.members.length}`}>
-          {group.members.map((member) => (
-            <Avatar key={member.id} src={member.avatar} alt="" />
-          ))}
-        </Members>
-      )}
-    </Info>
-    <AddIconButton onClick={onAddAlbum} label="Добавить альбом" />
-  </Header>
-);
+export const GroupHeader = ({ group, onAddAlbum }: GroupHeaderProps) => {
+  const count = group.members.length;
+
+  return (
+    <Header>
+      <Cover src={group.coverImage} alt="" />
+      <Info>
+        <Name>{group.name}</Name>
+        {count > 0 && (
+          <MembersRow>
+            <Avatars aria-hidden>
+              {group.members.slice(0, MAX_AVATARS).map((member) => (
+                <MemberAvatar key={member.id} src={member.avatar} alt="" />
+              ))}
+            </Avatars>
+            <MembersCaption>
+              {count} {pluralize(count, ["участник", "участника", "участников"])}
+            </MembersCaption>
+          </MembersRow>
+        )}
+      </Info>
+      <AddIconButton onClick={onAddAlbum} label="Добавить альбом" size="small" />
+    </Header>
+  );
+};

@@ -46,7 +46,7 @@ interface StepLocationProps {
 export const StepLocation = ({ control, errors }: StepLocationProps) => (
   <StepContent>
     <Hint>
-      Укажите место, где будет собираться группа — введите адрес или нажмите на карту.
+      Укажите место, где будет собираться компания — введите адрес или нажмите на карту.
     </Hint>
 
     <FieldGroup>

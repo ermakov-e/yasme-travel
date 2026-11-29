@@ -21,10 +21,7 @@
 
 ## Навигационные ссылки без маршрута
 
-| Файл | Ссылка |
-| --- | --- |
-| `src/app/layouts/BottomNavigation/BottomNavigation.tsx` | `/friends` |
-| `src/app/layouts/BottomNavigation/BottomNavigation.tsx` | `/settings` |
+_Нет._
 
 ## Дубли имён интерфейсов
 
@@ -51,24 +48,21 @@ _Нет._
 
 ## Покрытие спеками
 
-Покрыто **26 из 40** файлов бизнес-слоёв (features, pages, widgets, entities).
+Покрыто **32 из 43** файлов бизнес-слоёв (features, pages, widgets, entities).
 
 | Файл без спеки |
 | --- |
 | `src/entities/album/types.ts` |
 | `src/entities/album/ui/AlbumCard.tsx` |
 | `src/entities/user/types.ts` |
-| `src/features/albums/apiSlice.ts` |
-| `src/pages/AlbumPage/AlbumPage.tsx` |
-| `src/pages/GroupPage/GroupPage.tsx` |
+| `src/pages/FriendsPage/FriendsPage.tsx` |
+| `src/pages/SettingsPage/SettingsPage.tsx` |
 | `src/widgets/add-album-modal/AddAlbumModal.tsx` |
 | `src/widgets/add-album-modal/model/form.ts` |
 | `src/widgets/add-album-modal/steps/StepAlbumInfo.tsx` |
 | `src/widgets/add-album-modal/steps/StepAlbumLocation.tsx` |
 | `src/widgets/add-album-modal/steps/StepAlbumPhotos.tsx` |
 | `src/widgets/albums-carousel/AlbumsCarousel.tsx` |
-| `src/widgets/group-header/GroupHeader.tsx` |
-| `src/widgets/group-map/GroupMap.tsx` |
 
 ## Маршруты и навигация
 
@@ -79,4 +73,6 @@ _Нет._
 | `/groups` | `GroupsPage` |
 | `/groups/:id` | `GroupPage` |
 | `/groups/:id/albums/:albumId` | `AlbumPage` |
+| `/friends` | `FriendsPage` |
+| `/settings` | `SettingsPage` |
 

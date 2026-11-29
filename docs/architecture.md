@@ -36,7 +36,7 @@ StrictMode
 | Слой | Назначение | Что сейчас лежит |
 |---|---|---|
 | `app` | инициализация, провайдеры, роутинг, тема, layout | `store`, `router`, `hooks`, `providers` (AuthGuard, GuestGuard), `layouts` (Layout, BottomNavigation), `styles` |
-| `pages` | композиция страниц | `AuthPage`, `GroupsPage`, `GroupPage`, `AlbumPage` |
+| `pages` | композиция страниц | `AuthPage`, `GroupsPage`, `GroupPage`, `AlbumPage`, `FriendsPage`, `SettingsPage` |
 | `widgets` | крупные самостоятельные блоки | `create-group-modal`, `add-album-modal`, `groups-list`, `group-header`, `group-map`, `albums-carousel`, `Map` (заглушка) |
 | `features` | пользовательские сценарии и их состояние | `auth`, `groups`, `albums`, `photos`, `autocomplete-address`, `ui` (модалки) |
 | `entities` | доменные модели и их UI | `group` (+ `GroupCard`), `album` (+ `AlbumCard`), `photo` (+ `PhotoGallery`), `user` |
@@ -109,7 +109,7 @@ UI (pages / widgets)
 
 - Авторизация моковая, без сохранения сессии: перезагрузка страницы разлогинивает ([auth-002](specs/auth/002-session-persistence.md)).
 - `setupListeners` не подключён, поэтому `refetchOnFocus` / `refetchOnReconnect` из `apiSlice` фактически не работают.
-- `BottomNavigation` содержит ссылки `/friends` и `/settings`, которых нет в роутере ([platform-002](specs/platform/002-navigation-shell.md)).
+- На десктопе нет нижней навигации и других ссылок на «Друзья» и «Настройки» ([platform-002](specs/platform/002-navigation-shell.md)).
 - `widgets/Map` — заглушка для общей карты; на странице группы карта реализована через `shared/ui/MapView` ([groups-003](specs/groups/003-group-details.md), [map-001](specs/map/001-group-map.md)).
 - Загруженные фото и обложки альбомов в моке живут как `blob:`-URL и пропадают после перезагрузки ([photos-002](specs/photos/002-albums-gallery.md)).
 

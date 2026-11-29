@@ -31,6 +31,8 @@
 | `MapMarker` | тип | `src/shared/ui/MapView` |
 | `AddIconButton` | компонент | `src/shared/ui/AddIconButton` |
 | `AddIconButtonProps` | тип | `src/shared/ui/AddIconButton` |
+| `PageTitle` | компонент | `src/shared/ui/PageTitle` |
+| `PageTitleProps` | тип | `src/shared/ui/PageTitle` |
 
 ## Каталоги без реэкспорта
 

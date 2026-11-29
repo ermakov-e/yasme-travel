@@ -35,9 +35,9 @@
 
 | Тип | Поля |
 |---|---|
-| `Group` | `id`, `name`, `coverImage`, `location`, `members` |
+| `Group` | `id`, `name`, `coverImage`, `location`, `members`, `albumsCount`, `photosCount` |
 | `GroupLocation` | `lat`, `lng`, `address?` |
-| `GroupMember` | `id`, `avatar` |
+| `GroupMember` | `id`, `name`, `avatar` |
 | `User` | `id`, `email`, `name`, `createdAt` |
 | `Album` | `id`, `groupId`, `name`, `coverImage`, `location`, `photosCount`, `createdAt` |
 | `Photo` | `id`, `groupId`, `albumId`, `url`, `createdAt` |
